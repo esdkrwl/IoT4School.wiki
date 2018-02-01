@@ -8,6 +8,7 @@ dem wird ein Abgleich mit dem Lehrplan für Informatik durchgeführt um festzust
 ob das Unterrichten von Internet of Things Technologien die für den Informatikunter-
 richt geforderten prozess- und inhaltbezogenen Kompetenzen vermittelt und zur digitalen
 Bildung der Lernenden beiträgt.
+
 Da die Recherche ergeben hat, dass zwar schon gute Produkte und digital bildungsför-
 derde Konzepte zur Vermittlung von Internet of Things gibt, diese jedoch äußerst kost-
 spielig sind, wurde im Rahmen dieser Masterarbeit eine exemplarische Internet of Things
