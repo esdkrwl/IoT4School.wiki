@@ -51,3 +51,57 @@ den. Zudem kann im Fach Mathematik oder Physik die Interpolation und Analyse von
 Daten, die IoT Sensoren ausgeben, behandelt werden. Für den Sportunterricht ist die
 Benutzung von Wearables denkbar mit einer anschließenden Auswertung der Daten im
 Informatikunterricht.
+
+## Abdeckung mit dem Kerncurriculum Informatik in Niedersachsen
+Da die vier Lernfelder Daten und ihre Spuren, Computerkompetenz, Algorithmisches Pro-
+blemlösen und Automatisierte Prozesse sowohl die inhalts- als auch die prozessbezogenen
+Kompetenzen zusammenfassen, wird anhand dieser Lernfelder überprüft, wie und ob Internet of Things Unterrichtseinheiten sinnvoll im Informatikunterricht integriert werden
+können. Jedes Lernfeld setzt sich aus mehreren Modulen zusammen.
+
+# Daten und ihre Spuren
+Zunächst wird das Lernfeld Daten und ihre Spuren betrachtet. In den Unterrichtseinheiten
+dieses Bereiches geht es um die technischen Grundlagen von Rechnernetzen und speziell
+um das Internet. Das Lernfeld setzt sich insgesamt aus vier Modulen zusammen, die im
+Folgenden genauer betrachtet werden.
+
+Das erste Modul Aufbau von Netzwerken mit Schwerpunkt Internet ist in zwei Teile un-
+tergliedert. Im ersten Teil liegt der Fokus auf den Anwendungsbereichen des Internets
+und die Chancen und Risiken für einzelne Personen und die Gesellschaft, die sich aus
+der Nutzung dieses globalen Netzwerkes ergeben. Kompetenzen, wie „die Schülerinnen
+und Schüler formulieren gezielt Suchanfragen an Suchmaschinen.“ [BBG + 14, 16] oder
+„die Schülerinnen und Schüler diskutieren die Interessen der Betreiber von Webseiten
+und Suchmaschinen“ [BBG + 14, 16] können nicht mit Internet of Things Technologien
+vermittelt werden.
+
+Der zweite Teil hingegeben, in welchen der Fokus der zu vermittelnden Kompetenzen
+auf dem Aufbau und die Funktionsweise des Internets liegt, lässt sich gut mit dem Inter-
+net of Things kombinieren. Sowohl Basiskompetenzen, wie die Schülerinnen und Schüler
+„nennen die zentralen Komponenten des Internets, z. B. Client, Server, Router, DNS, und
+erläutern ihre Funktion“ [BBG + 14, 16], als auch die Vertiefungen und Ergänzungsthe-
+men, wie „unterscheiden zwischen lokalen und verteilten Anwendungen“ [BBG + 14, 16]
+können mit Internet of Things Beispielen vermittelt werden. Der Mehrwert von IoT Tech-
+nologien ist an dieser Stelle, dass das relativ abstrakte Konzept, wie das Internet auf-
+gebaut ist und funktioniert, im Klassenzimmer anhand einer eigenen Internet of Things
+Infrastruktur anschaulich nach empfunden werden kann.
+
+Das nächste Modul Datenaustausch in Netzwerken sollte unabhängig von IoT vermittelt
+werden, da die geforderten Kompetenzen auf einem relativ grundlegenden Niveau formu-
+liert sind, um ein Grundverständnis für die unterschiedlichen Darstellungen von Daten zu
+schaffen.
+
+Unterrichtseinheiten zum Modul Datenschutz und Sicherheit können zumindest für die
+Vermittlung der Basiskompetenzen gut mit Internet of Things Konzepten geplant und
+durchgeführt werden. Vor allem die Kompetenz die Schülerinnen und Schüler „erläutern
+die rechtlichen Rahmenbedingungen für den Umgang mit ihren persönlichen Daten wie z. B. informationelle Selbstbestimmung, Allgemeine Geschäftsbedingungen (AGB) und Datenschutzrichtlinien“ [BBG + 14, 17] kann man anschaulich am Beispiel von Wearables, wie Fitnessarmbändern oder Smartwatches, welche ebenfalls zu Internet of Things
+Technologien gezählt werden können, vermitteln, da dieses Beispiel direkt aus dem Le-
+bensumfeld vieler Schülerinnen und Schüler stammt. Das Internet of Things muss unbe-
+dingt unter dem Gesichtspunkt informationelle Selbstbestimmung, Datenmissbrauch und
+Datenschutz betrachtet werden.
+
+Das letzte Modul Verwaltung von Daten vermittelt Kompetenzen rund um den Umgang
+und Verwaltung von Daten mit Hilfe von Datenbanken. Da ein wichtiger Teil von Internet
+of Things das Generieren und Auswerten von Daten ist, kann dieses Modul vollständig
+anhand einer exemplarischen Internet of Things Infrastruktur unterrichtet werden. Dies
+hat den Vorteil, dass die Lernenden die erworbenen Kompetenzen unmittelbar in realen
+Anwendungsfällen umsetzen können.
+
