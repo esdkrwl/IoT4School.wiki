@@ -1,4 +1,4 @@
-Das Internet of Things ist in Form von Smart-Home Produkten, vernetzten Fahrzeugen
+Das Internet of Things ist in Form von Smart-Home Produkten
 und automatisierten Prozessen allgegenwärtig im Alltag der Schülerinnen und Schüler
 vertreten. Aus diesem Grund wird nach einen Konzept gesucht das Internet of Things so
 zu abstrahieren, dass Lehrkräfte IoT im Informatikunterricht vermitteln können. Hierfür
