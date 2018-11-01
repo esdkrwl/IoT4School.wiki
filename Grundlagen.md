@@ -1,0 +1,1 @@
+Dieses Projekt ist im Rahmen einer [Masterarbeit](https://cs.uol.de/s/UkgmYeJoyi4raUE) an der Uni Oldenburg entstanden. Wer sich für eine technische Dokumentation interessiert, wird dort fündig.
