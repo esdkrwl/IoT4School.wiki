@@ -7,10 +7,8 @@ Teilproblems befassen. Alternativ könnte auch feste Ziele und Aufgabenstellunge
 gegeben werden, um sich mit der Software vertraut zu machen. Denkbar sind Szenarien,
 wie das Entwickeln einer Alarmanlage, welche die Schülerinnen und Schüler per E-Mail
 darauf hinweist, sobald jemand in deren Abwesenheit ein bestimmtes Zimmer betreten
-hat oder den Einbrecher durch Licht und Toneffekte irritiert. Eine mit dem Smartpho-
-ne bzw. Tablet bedienbare Steuerzentrale aller Beleuchtungseinheiten oder ein Ventilator,
+hat oder den Einbrecher durch Licht und Toneffekte irritiert. Eine mit dem Smartphone bzw. Tablet bedienbare Steuerzentrale aller Beleuchtungseinheiten oder ein Ventilator,
 welcher sich ab einer gewissen Raumtemperatur automatisch einschaltet, sind ebenfalls
 umsetzbare Projekte.
 
-Darüber hinaus entwickeln die Lernenden mit Hilfe der Dokumentation selbstständig In-
-ternet of Things Lösungen, welche ebenfalls im heimischen Netzwerk integrierbar sind.
+Darüber hinaus entwickeln die Lernenden mit Hilfe der Dokumentation selbstständig Internet of Things Lösungen, welche ebenfalls im heimischen Netzwerk integrierbar sind.
