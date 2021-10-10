@@ -1,0 +1,10 @@
+- [Home](Home)
+- IoT4School 2017:
+    - [Didaktische Analyse: Internet of Things in der Schule?](Didaktische-Analyse%3A-Internet-of-Things-in-der-Schule%3F)
+    - [Grundlagen](Grundlagen)
+    - [Raspberry Pi Image](Raspberry-Pi-Image)
+    - [Szenario: DIY Smart Home](Szenario%3A-DIY-Smart-Home)
+- IoT4School 2.0:
+- Anleitungen:
+    - [Module für IoT4School entwickeln und einbinden [WIP]](Home)
+    - [Raspberry Pi Vorbereitung [WIP]](Home)
