@@ -6,5 +6,5 @@
     - [Szenario: DIY Smart Home](Szenario%3A-DIY-Smart-Home)
 - IoT4School 2.0:
     - Anleitungen:
-        - [Blöcke für IoT4School entwickeln und einbinden [WIP]](Home)
+        - [Blöcke für IoT4School entwickeln und einbinden [WIP]](https://github.com/esdkrwl/IoT4School/wiki/Erstelle-IoT4School-2%2E0-Bl%C3%B6cke)
         - [Raspberry Pi Vorbereitung [WIP]](Home)
