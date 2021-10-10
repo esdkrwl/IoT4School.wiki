@@ -8,8 +8,8 @@ Voraussetzung dieser Anleitung ist die bereits durchgeführte Vorbereitung des R
 IoT4School 2.0 verwendet [BIPES][2] - eine blockbasierte, integrierte Plattform für eingebettete Systeme.  
 BIPES selbst stellt eine Dokumentation zum Erstellen neuer Blöcke zur Verfügung, die [hier][3] abgerufen werden kann.
 
-Diese Anleitung ist daher als Ergänzung zu verstehen, die auf die Besonderheiten bei der Implementierung neuer Sensoren / Aktoren  
-für IoT4School 2.0 abzielt.  
+Diese Anleitung ist daher als Ergänzung zu verstehen, die auf die Besonderheiten bei der Implementierung   
+neuer Sensoren / Aktoren für IoT4School 2.0 abzielt.  
 
 Der Prozess der Blockerstellung und Implementierung geschieht in drei Schritten:
 * **Blockdefinition**: Hier wird das Aussehen (Farbe, Form, Ein- und Ausgänge) der Blöcke definiert
@@ -24,7 +24,7 @@ Die Blockdefinition kann in JavaScript oder im JSON-Format erfolgen.
 Bisherige Blockdefinitionen sind in JavaScript verfasst und sind auf dem Raspberry Pi  
 unter `/var/www/html/BIPES/ui/core/block_definitions.js` zu finden.  
 Die IoT4School-spezifischen Blöcke tragen den Präfix `iot_` und können gerne als Referenz für  
-die Implementation weiterer Blöcke verwendet werde.
+die Implementation weiterer Blöcke verwendet werden.
 
 Das Aussehen der Blöcke des **Motor-Aktors** wurde mithilfe von [Google Block Factory][5] definiert.  
 Die vollständige Blockdefinition für den Motor-Aktor sowie für weitere Sensoren / Aktoren  
