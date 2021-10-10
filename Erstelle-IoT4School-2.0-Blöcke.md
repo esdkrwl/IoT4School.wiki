@@ -35,16 +35,21 @@ Diese können über den Import Button eingebunden werden:
 <img src="https://user-images.githubusercontent.com/85675092/136713558-18cf997c-c76b-4d10-8361-d5b85d2920db.png" width="700">
 
 Namenskonvention der Blöcke ist iot\__modulname_\__funktion_.  
-Neben dem Initialisierungs-Block wurden noch folgende, weitere Blöcke für den Motor-Aktor erstellt:
+Neben dem Initialisierungs-Block wurden noch folgende, weitere Funktions-Blöcke für den Motor-Aktor erstellt:
 * iot_motor_set_enabled ([Block][motor_set_enabled_block] / [Vorschau][motor_set_enabled_preview])
 * iot_motor_set_disabled ([Block][motor_set_disabled_block] / [Vorschau][motor_set_disabled_preview])
 * iot_motor_toggle ([Block][motor_toggle_block] / [Vorschau][motor_toggle_preview])
 * iot_motor_set_speed ([Block][motor_set_speed_block] / [Vorschau][motor_set_speed_preview])
 * iot_motor_brake ([Block][motor_brake_block] / [Vorschau][motor_brake_preview])
 
-Desweiteren sind folgende Dinge bei der Blockerstellung zu beachten:  
-* test
+Zum Schluss wird pro Modul noch eine typisierte Zugriffsfunktion (Getter) erstellt:
+* iot_motor_get_module_id ([Block][motor_get_module_id_block] / [Vorschau][motor_get_module_id_preview])
 
+Diese Funktion wird bei der Implementierung der Blocklogik eine gesonderte Rolle spielen.  
+
+Desweiteren sind, unter anderem auch durch die Typisierung der Module, folgende Dinge bei der Blockerstellung zu beachten:  
+* Initialisierungsblock: Der Bild-Pfad `/iot_img/motor.png` verweist auf dem Raspberry Pi zum Pfad `/var/www/iot_img/motor.png`  
+  * Bei Implementierung neuer Module sollte ein Bild auf dieses Verzeichnis kopiert werden
 
 [1]: https://github.com/esdkrwl/IoT4School/wiki
 [2]: https://github.com/BIPES/BIPES
@@ -67,3 +72,5 @@ Desweiteren sind folgende Dinge bei der Blockerstellung zu beachten:
 [motor_brake_preview]: https://user-images.githubusercontent.com/85675092/136715357-9fbdf1cc-6e63-44b5-92cd-b31d8715f49c.png
 [motor_set_speed_block]: https://user-images.githubusercontent.com/85675092/136715255-f82476de-5f38-479d-ba2e-3a67504a64b7.png
 [motor_set_speed_preview]: https://user-images.githubusercontent.com/85675092/136715281-7326c893-a1c9-4527-ac77-cfc57e94e86f.png
+[motor_get_module_id_block]: https://user-images.githubusercontent.com/85675092/136715854-b158b19f-fd4f-48d1-9100-f8a0b1cf120f.png
+[motor_get_module_id_preview]: https://user-images.githubusercontent.com/85675092/136715877-e68589f7-6023-403b-94d5-45eb6c6a5704.png
