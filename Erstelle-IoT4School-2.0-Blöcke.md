@@ -176,10 +176,10 @@ Das Hinzufügen dieses Abschnittes geschieht unter Veränderung des Fallnamens, 
 
 Um Blöcke robuster gegen Falscheingaben zu machen oder um Schüler*innnen bzw. Studierenden eine Hilfestellung beim Programmieren zu geben,  
 können die Eingaben validiert werden:  
-Bild einfügen  
+![validator_block][validator_block] 
 
 Diese Blocklogik wird ergänzend in `/var/www/html/BIPES/ui/core/block_definitions.js` für die einzelnen Blöcke vorgenommen.
-Als Beispiel dient erneut die Funktion `set_speed`, die nun um eine Blockvalidierung sowie Werte-Validierung erweitert wurde:  
+Als Beispiel dient erneut die Funktion `set_speed`, die nun um eine Blockvalidierung sowie einer Werte-Validierung erweitert wurde:  
 ```
 Blockly.Python['iot_motor_set_speed'] = function(block) {
   var value_motor_module_id = Blockly.Python.valueToCode(block, 'motor_module_id', Blockly.Python.ORDER_ATOMIC);
@@ -215,8 +215,8 @@ Blockly.Python['iot_motor_set_speed'] = function(block) {
   return code;
 };
 ``` 
-Entscheidend ist, dass bei der Funktion `getInputTargetBlock` der zu prüfende Blockname (z.B. speed) übergeben wird, nicht  
-die Variable value_speed. Dieser Blockname wurde als value input bei der Blockdefinition in Google Block Factory angegeben.  
+Entscheidend ist, dass bei der Funktion `getInputTargetBlock` der zu prüfende Blockname (z.B. `speed`) übergeben wird, nicht  
+die Variable value_speed. Der Blockname `speed` wurde als `value input` bei der Blockdefinition in Google Block Factory angegeben.  
 Die Variable wird für die Prüfung der eingegebenen Werte verwendet.
 
 ## Blockeinbindung
@@ -298,5 +298,6 @@ So sieht es für die Anwendenden aus:
 [motor_get_module_id_block]: https://user-images.githubusercontent.com/85675092/136715854-b158b19f-fd4f-48d1-9100-f8a0b1cf120f.png
 [motor_get_module_id_preview]: https://user-images.githubusercontent.com/85675092/136715877-e68589f7-6023-403b-94d5-45eb6c6a5704.png
 [flyout_module_ids]: https://user-images.githubusercontent.com/85675092/136855075-ea88cdd6-9559-4e2e-9fe3-7d9e3842c0f8.png
+[validator_block]: https://user-images.githubusercontent.com/85675092/136864245-7a56698d-565e-42c3-94c5-1a801d098ff2.png
 [toolbox_block]: https://user-images.githubusercontent.com/85675092/136858579-7fdddea5-9eff-4da3-93b8-360662c7b920.png
 [shadow_block]: https://user-images.githubusercontent.com/85675092/136860471-a235b418-304a-4928-bda7-a7df6d05eeb6.png
