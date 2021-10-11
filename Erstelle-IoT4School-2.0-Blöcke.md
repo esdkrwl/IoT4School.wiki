@@ -47,7 +47,7 @@ Diese kann gerne als Grundlage für die Entwicklung weiterer Module genommen wer
 (Im selben Verzeichnis steht hierfür außerdem das [module_Blueprint.py][]-Skript zur Verfügung.)  
 <br>
 
-Zum Schluss wird pro Modul noch eine typisierte Zugriffsfunktion (Getter) erstellt:
+Schließlich wird pro Modul noch eine typisierte Zugriffsfunktion (Getter) erstellt:
 * iot_motor_get_module_id ([Block][motor_get_module_id_block] / [Vorschau][motor_get_module_id_preview])
 
 Diese Funktion wird bei der Implementierung der Blocklogik eine gesonderte Rolle spielen.  
@@ -64,7 +64,16 @@ Desweiteren sind, unter anderem auch durch die Typisierung der Module, folgende 
 Nach Fertigstellung der Blöcke in der Google Block Factory können Sie den Code aus dem Bereich `Block Definition` kopieren.  
 Dieser sollte, in Form von Javascript-Code, am Ende der `/var/www/html/BIPES/ui/core/block_definitions.js` angehängt werden.
 
-Für Informationen zu weiteren Anpassungsmöglichkeiten, besuchen Sie die offizielle [Google Blockly Dokumentationsseite][6].
+Im letzten Schritt müssen für die Blockdefinition jeweils noch eine Zeile aus dem Initialisierungsblock und dem Getter Block angepasst werden:
+* Initialisierungsblock: `.appendField(new Blockly.FieldVariable(null), "NAME");` wird zu `.appendField(new Blockly.FieldVariable("", null, ["motor"], "motor"), "NAME");`
+* Getter: `.appendField(new Blockly.FieldVariable("item"), "NAME")` wird zu `.appendField(new Blockly.FieldVariable("", null, ["motor"], "motor"), "NAME");`
+
+Je nach Modultyp muss `motor` durch einen anderen, selbst gewählten Typ ersetzt werden.  
+Dieser Typ muss ebenfalls mit dem `output type` des Getters sowie dem `value input` bei der Abfrage der Modul-IDs übereinstimmen.  
+
+Für Informationen zu weiteren Anpassungsmöglichkeiten, besuchen Sie die offizielle [Google Blockly Dokumentationsseite][6].  
+
+## Implementierung der Blocklogik
 
 [1]: https://github.com/esdkrwl/IoT4School/wiki
 [2]: https://github.com/BIPES/BIPES
