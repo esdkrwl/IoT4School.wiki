@@ -178,6 +178,47 @@ Um Blöcke robuster gegen Falscheingaben zu machen oder um Schüler*innnen bzw. 
 können die Eingaben validiert werden:  
 Bild einfügen  
 
+Diese Blocklogik wird ergänzend in `/var/www/html/BIPES/ui/core/block_definitions.js` für die einzelnen Blöcke vorgenommen.
+Als Beispiel dient erneut die Funktion `set_speed`, die nun um eine Blockvalidierung sowie Werte-Validierung erweitert wurde:  
+```
+Blockly.Python['iot_motor_set_speed'] = function(block) {
+  var value_motor_module_id = Blockly.Python.valueToCode(block, 'motor_module_id', Blockly.Python.ORDER_ATOMIC);
+  var value_speed = Blockly.Python.valueToCode(block, 'speed', Blockly.Python.ORDER_ATOMIC);
+  var value_motor_index = Blockly.Python.valueToCode(block, 'motor_index', Blockly.Python.ORDER_ATOMIC);
+  
+  // Blockvalidierung, ob alle benötigten Input-Felder gesetzt/gefüllt sind
+  if (!this.getInputTargetBlock('motor_module_id') || !this.getInputTargetBlock('speed')) {
+    block.setWarningText("Nicht alle benÃ¶tigten Werte ausgefÃ¼llt!");
+  } else {
+    block.setWarningText();
+  }
+
+  // Validierung Werte der Input-Felder
+  // Wenn Wert kleiner als -100, dann wird Zahl auf -100 gesetzt
+  if (value_speed < '-100') {
+    this.getInputTargetBlock('speed').setFieldValue(-100, 'NUM');
+    //console.log(firstChild);
+  // Wenn Wert größer als 100, dann wird Zahl auf 100 gesetzt
+  } else if (value_speed > 100) {
+    this.getInputTargetBlock('speed').setFieldValue(100, 'NUM');
+  // Wenn kein Integer, dann werden die Nachkommastellen entfernt
+  } else if (!Number.isInteger(value_speed)) {
+    this.getInputTargetBlock('speed').setFieldValue(Math.trunc(value_speed), 'NUM');
+  }
+
+  if (value_motor_index == '') {
+    var code = value_motor_module_id + '.set_speed(' + value_speed + ')\n';
+  } else {
+    var code = value_motor_module_id + '.set_speed(' + value_speed + ', ' + value_motor_index + ')\n';
+  }
+
+  return code;
+};
+``` 
+Entscheidend ist, dass bei der Funktion `getInputTargetBlock` der zu prüfende Blockname (z.B. speed) übergeben wird, nicht  
+die Variable value_speed. Dieser Blockname wurde als value input bei der Blockdefinition in Google Block Factory angegeben.  
+Die Variable wird für die Prüfung der eingegebenen Werte verwendet.
+
 ## Blockeinbindung
 Damit dem Anwendenden die programmierten Blöcke angezeigt werden, müssen diese noch in die Toolbox eingebunden werden.  
 Da die Hardware Grundlage für IoT4School das Entwicklungsboard Wemos D1 mini ist, welcher mit dem ESP8266-Chipsatz ausgestattet ist,  
