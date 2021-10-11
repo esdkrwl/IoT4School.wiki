@@ -42,20 +42,36 @@ Neben dem Initialisierungs-Block wurden noch folgende, weitere Funktions-Blöcke
 * iot_motor_set_speed ([Block][motor_set_speed_block] / [Vorschau][motor_set_speed_preview])
 * iot_motor_brake ([Block][motor_brake_block] / [Vorschau][motor_brake_preview])
 
+Implementiert wurden die Funktionen ab Zeile 148 der selbst entwickelten Motor Klasse aus dem [module_Motor.py][]-Skript.  
+Diese kann gerne als Grundlage für die Entwicklung weiterer Module genommen werden.  
+(Im selben Verzeichnis steht hierfür außerdem das [module_Blueprint.py][]-Skript zur Verfügung.)  
+<br>
+
 Zum Schluss wird pro Modul noch eine typisierte Zugriffsfunktion (Getter) erstellt:
 * iot_motor_get_module_id ([Block][motor_get_module_id_block] / [Vorschau][motor_get_module_id_preview])
 
 Diese Funktion wird bei der Implementierung der Blocklogik eine gesonderte Rolle spielen.  
+<br>
 
 Desweiteren sind, unter anderem auch durch die Typisierung der Module, folgende Dinge bei der Blockerstellung zu beachten:  
 * Initialisierungsblock: Der Bild-Pfad `/iot_img/motor.png` verweist auf dem Raspberry Pi zum Pfad `/var/www/iot_img/motor.png`  
   * Bei Implementierung neuer Module sollte ein Bild auf dieses Verzeichnis kopiert werden
+* Bei Abfrage der Modul-ID sollten `output type` des Getters mit dem `value input` übereinstimmen (in diesem Fall "motor")  
+* Für alle anderen `value inputs` sollten, sofern möglich, bestimmte Typen hinterlegt werden (Number, String, ...)
+* Umlaute wie ä,ö,ü werden aufgrund der ANSI-Kodierung der `block_definitions.js` nicht richtig dargestellt
+  * Diese sollten daher vermieden oder an die ANSI-Zeichenkodierung angepasst werden
+
+Nach Fertigstellung der Blöcke in der Google Block Factory können Sie den Code aus dem Bereich `Block Definition` kopieren.  
+Dieser sollte, in Form von Javascript-Code, am Ende der `/var/www/html/BIPES/ui/core/block_definitions.js` angehängt werden.
+
+Für Informationen zu weiteren Anpassungsmöglichkeiten, besuchen Sie die offizielle [Google Blockly Dokumentationsseite][6].
 
 [1]: https://github.com/esdkrwl/IoT4School/wiki
 [2]: https://github.com/BIPES/BIPES
 [3]: http://bipes.net.br/docs/get-started/create-block.html
 [4]: https://developers.google.com/blockly/guides/create-custom-blocks/define-blocks
 [5]: https://blockly-demo.appspot.com/static/demos/blockfactory/index.html
+[6]: https://developers.google.com/blockly/guides/create-custom-blocks/define-blocks
 <!--
 [6]: Blockly Libraries
 [7]: 
