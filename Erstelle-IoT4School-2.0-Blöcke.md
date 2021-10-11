@@ -117,7 +117,7 @@ Blockly.Python['iot_motor_set_speed'] = function(block) {
 };
 ```
 Hier wurde eine if-Abfrage implementiert, die je nach Vorhandensein des Motor-Indexes den generierten Code anpasst.  
-So könnte, unter der Annahme, dass der User die Variable i und eine Geschwindigkeit von 10 gewählt hat, der generierte Code folgendermaßen aussehen:  
+So könnte, unter der Annahme, dass der Anwendende die Variable i und eine Geschwindigkeit von 10 gewählt hat, der generierte Code folgendermaßen aussehen:  
 `i.set_speed(10);`  
 Bei Angabe eines Motor-Indexes (z.B. 0) sieht der Code hingegen so aus:  
 `i.set_speed(10, 0);`  
