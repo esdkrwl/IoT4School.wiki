@@ -66,7 +66,7 @@ Dieser sollte, in Form von Javascript-Code, am Ende der `/var/www/html/BIPES/ui/
 
 Im letzten Schritt müssen für die Blockdefinition jeweils noch eine Zeile aus dem Initialisierungsblock und dem Getter Block angepasst werden:
 * Initialisierungsblock: `.appendField(new Blockly.FieldVariable(null), "NAME");` wird zu `.appendField(new Blockly.FieldVariable("", null, ["motor"], "motor"), "NAME");`
-* Getter: `.appendField(new Blockly.FieldVariable("item"), "NAME")` wird zu `.appendField(new Blockly.FieldVariable("", null, ["motor"], "motor"), "NAME");`
+* Getter: `.appendField(new Blockly.FieldVariable("item"), "NAME")` wird zu `.appendField(new Blockly.FieldVariable("", null, ["motor"], "motor"), "NAME")`
 
 Je nach Modultyp muss `motor` durch einen anderen, selbst gewählten Typ ersetzt werden.  
 Dieser Typ muss ebenfalls mit dem `output type` des Getters sowie dem `value input` bei der Abfrage der Modul-IDs übereinstimmen.  
@@ -75,12 +75,96 @@ Für Informationen zu weiteren Anpassungsmöglichkeiten, besuchen Sie die offizi
 
 ## Implementierung der Blocklogik
 
+Da [BIPES][2] sich auf die Verwendung von Python stützt, muss die Blocklogik als Python Entwurfsmuster exportiert werden.  
+Wurde für die Erstellung der Blockdefinitionen Block Factory von Google verwendet,  
+können Sie den Programm-Code aus dem Bereich `Generator Stubs` kopieren (**Achtung: Python auswählen!**)
+und am Ende von `/var/www/html/BIPES/ui/core/generator_stubs.js` einfügen.
+
+Initialisierungsblock:  
+```
+Blockly.Python['iot_motor_init'] = function(block) {
+  Blockly.Python.definitions_['import_Motor'] = 'from module_Motor import Motor';
+  
+  var variable_name = Blockly.Python.nameDB_.getName(block.getFieldValue('NAME'), Blockly.Variables.NAME_TYPE);
+  var value_i2c = Blockly.Python.valueToCode(block, 'i2c', Blockly.Python.ORDER_ATOMIC).replace('(','').replace(')','');
+  var value_scl = Blockly.Python.valueToCode(block, 'scl', Blockly.Python.ORDER_ATOMIC).replace('(','').replace(')','');
+  var value_sda = Blockly.Python.valueToCode(block, 'sda', Blockly.Python.ORDER_ATOMIC).replace('(','').replace(')','');
+
+  var code = variable_name + ' = Motor(' + '\''  + variable_name + '\'' + ', ' + value_scl + ', ' + value_sda + ', ' + value_i2c + ', network_manager.mqtt_client, network_manager.device_id)\n';
+  return code;
+};
+```
+Verglichen zum Entwurfsmuster wurden folgende Anpassungen vorgenommen:
+* `.replace('(','').replace(')','')` wurde für alle Angaben der PIN bzw. I2C-Adresse gesetzt, um überflüssige Klammern zu entfernen  
+*  Mit `Blockly.Python.definitions_['import_PIR'] = 'from module_Motor import Motor';` kann ein Import Statement im generierten Code gesetzt werden  
+*  Die Variable `code` dient der Initialisierung der Klasse. Dies kann je nach verwendetem Modul in der Implementation abweichen
+  * Hierzu können Sie sich die anderen, entwickelten Module anschauen, die beispielsweise bei der Initialisierung eine PIN-Angabe benötigen
+
+Als besondere Funktion wird hier beispielhaft die Funktion `set_speed` aufgeführt, da diese einen optionalen Parameter hat, der geprüft werden muss:
+```
+Blockly.Python['iot_motor_set_speed'] = function(block) {
+  var value_motor_module_id = Blockly.Python.valueToCode(block, 'motor_module_id', Blockly.Python.ORDER_ATOMIC);
+  var value_speed = Blockly.Python.valueToCode(block, 'speed', Blockly.Python.ORDER_ATOMIC);
+  var value_motor_index = Blockly.Python.valueToCode(block, 'motor_index', Blockly.Python.ORDER_ATOMIC);
+  
+  if (value_motor_index == '') {
+    var code = value_motor_module_id + '.set_speed(' + value_speed + ')\n';
+  } else {
+    var code = value_motor_module_id + '.set_speed(' + value_speed + ',' + value_motor_index + ')\n';
+  }
+
+  return code;
+};
+```
+Hier wurde eine if-Abfrage implementiert, die je nach Vorhandensein des Motor-Indexes den generierten Code anpasst.  
+So könnte, unter der Annahme, dass der User die Variable i und eine Geschwindigkeit von 10 gewählt hat, der generierte Code folgendermaßen aussehen:  
+`i.set_speed(10);`  
+Bei Angabe eines Motor-Indexes (z.B. 0) sieht der Code hingegen so aus:  
+`i.set_speed(10, 0);`  
+
+Die anderen Funktionsblöcke lassen sich analog programmieren.  
+Der Getter-Block sieht bei allen implementierten Blöcken gleich aus:
+
+```
+Blockly.Python['iot_motor_get_module_id'] = function(block) {
+  var variable_name = Blockly.Python.nameDB_.getName(block.getFieldValue('NAME'), Blockly.Variables.NAME_TYPE);
+  
+  var code = variable_name;
+  return [code, Blockly.Python.ORDER_ATOMIC];
+};
+```   
+Hier wurde lediglich die Operatorenpriorität von `ORDER_NONE` auf `ORDER_ATOMIC` gesetzt und `code` gibt den Variablen-Namen aus.  
+Für Informationen zur Bedeutung der Operatorenpriorität, siehe: [Operator Precedence][7].
+
+Wurde die Logik aller Blöcke implementiert, müssen noch Anpassungen an dem, in der selben Datei vorhandenen, iot_setup-Block vorgenommen werden.  
+``` 
+for(var i=0;i<blocks.length; i++) {
+    switch(blocks[i].type)
+    {
+      case 'iot_rgb_led_init':
+      case 'iot_smart_button_init':
+      case 'iot_buzzer_init':
+      case 'iot_dht_init':
+      case 'iot_sht_init':
+      case 'iot_pir_init':
+      case 'iot_motor_init':
+        var variable_name = (Blockly.Python.nameDB_.getName(blocks[i].getFieldValue('NAME'), Blockly.Variables.NAME_TYPE));
+        code += Blockly.Python.INDENT + 'dict[' + variable_name + '] = ' + variable_name + '\n';
+        break;
+    }
+  }
+``` 
+Hier muss noch mit `case 'iot_motor_init':` der Initialisierungsblock als Fall hinzugefügt werden, damit die Programmlogik den neuen Block berücksichtigt.  
+Wenn ein spezielles Handling im Hauptloop gewünscht ist (z.B. wiederholtes Abfragen eines PIN-Zustandes),  
+muss ein entsprechender Fall in der darauffolgenden for-Schleife definiert werden.
+
 [1]: https://github.com/esdkrwl/IoT4School/wiki
 [2]: https://github.com/BIPES/BIPES
 [3]: http://bipes.net.br/docs/get-started/create-block.html
 [4]: https://developers.google.com/blockly/guides/create-custom-blocks/define-blocks
 [5]: https://blockly-demo.appspot.com/static/demos/blockfactory/index.html
 [6]: https://developers.google.com/blockly/guides/create-custom-blocks/define-blocks
+[7]: https://developers.google.com/blockly/guides/create-custom-blocks/operator-precedence
 <!--
 [6]: Blockly Libraries
 [7]: 
