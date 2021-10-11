@@ -61,7 +61,7 @@ Desweiteren sind, unter anderem auch durch die Typisierung der Module, folgende 
 * Umlaute wie ä,ö,ü werden aufgrund der ANSI-Kodierung der `block_definitions.js` nicht richtig dargestellt
   * Diese sollten daher vermieden oder an die ANSI-Zeichenkodierung angepasst werden
 
-Nach Fertigstellung der Blöcke in der Google Block Factory können Sie den Code aus dem Bereich `Block Definition` kopieren.  
+Nach Fertigstellung der Blöcke in der [Google Block Factory][5] können Sie den Code aus dem Bereich `Block Definition` kopieren.  
 Dieser sollte, in Form von Javascript-Code, am Ende der `/var/www/html/BIPES/ui/core/block_definitions.js` angehängt werden.
 
 Im letzten Schritt müssen für die Blockdefinition jeweils noch eine Zeile aus dem Initialisierungsblock und dem Getter Block angepasst werden:
@@ -158,7 +158,7 @@ Hier muss noch mit `case 'iot_motor_init':` der Initialisierungsblock als Fall h
 Wenn ein spezielles Handling im Hauptloop gewünscht ist (z.B. wiederholtes Abfragen eines PIN-Zustandes),  
 muss ein entsprechender Fall in der darauffolgenden for-Schleife definiert werden.
 
-Als nächstes sind Anpassungen an der Datei `/var/www/html/BIPES/ui/core/code.js` notwendig, damit die Module wie folgt in der Toolbox auftauchen:
+Als nächstes sind Anpassungen an der Datei `/var/www/html/BIPES/ui/core/code.js` notwendig, damit die Module wie folgt in der Toolbox auftauchen:  
 ![flyout_module_ids][flyout_module_ids]  
 Hierfür gibt es in der `code.js` eine Funktion `createFlyout`, zu der folgender, weiterer Fall hinzugefügt werden muss:
 ``` 
@@ -170,8 +170,35 @@ case 'motor':
               xmlList.push(block);
               break;
 ``` 
-Das Hinzufügen dieses Abschnittes geschieht unter Veränderung des Fallnamens, Blocktyps und Variabletyps bei den anderen Modulen analog. 
- 
+Das Hinzufügen dieses Abschnittes geschieht unter Veränderung des Fallnamens, Blocktyps und Variabletyps bei den anderen Modulen analog.  
+
+### Optional: Validatoren für die Programmlogik 
+
+Um Blöcke robuster gegen Falscheingaben zu machen oder um Schüler*innnen bzw. Studierenden eine Hilfestellung beim Programmieren zu geben,  
+können die Eingaben validiert werden:  
+Bild einfügen  
+
+## Blockeinbindung
+Damit dem Anwendenden die programmierten Blöcke angezeigt werden, müssen diese noch in die Toolbox eingebunden werden.  
+Da die Hardware Grundlage für IoT4School das Entwicklungsboard Wemos D1 mini ist, welcher mit dem ESP8266-Chipsatz ausgestattet ist,  
+werden Anpassungen an der Datei `/var/www/html/BIPES/ui/toolbox/esp8266.xml` vorgenommen.
+Dies ist für die Geräteauswahl innerhalb von [BIPES][2] entscheidend, da in der `esp8266.xml` eingebundene Blöcke nicht sichtbar sind,
+wenn beispielsweise der ESP32 als Gerät ausgewählt wird.  
+
+Die Blockanbindung wird anhand des Initialisierungsblocks gezeigt:
+```
+<category name="Motor" colour="185">
+  <block type="iot_motor_init">
+  </block>
+</category>   
+```
+Entweder wird eine neue Kategorie (wie im Code zu sehen) erstellt oder der Block-Typ wird in eine vorhandene Kategorie eingebunden.  
+Darauf zu achten ist, dass der Name des Block-Typs exakt mit den Überschriften dieses Blocks aus `block_definitions.js` und  
+`generator_stubs.js` übereinstimmen. Die Gleichheit zwischen `block_definitions.js' und 'generator_stubs.js' ist durch die Verwendung  
+von [Google Block Factory][5] gegeben.
+
+Nach Einbindung sollte der Block in der Toolbox auftauchen:  
+![toolbox_block][toolbox_block]
 
 [1]: https://github.com/esdkrwl/IoT4School/wiki
 [2]: https://github.com/BIPES/BIPES
@@ -199,3 +226,4 @@ Das Hinzufügen dieses Abschnittes geschieht unter Veränderung des Fallnamens, 
 [motor_get_module_id_block]: https://user-images.githubusercontent.com/85675092/136715854-b158b19f-fd4f-48d1-9100-f8a0b1cf120f.png
 [motor_get_module_id_preview]: https://user-images.githubusercontent.com/85675092/136715877-e68589f7-6023-403b-94d5-45eb6c6a5704.png
 [flyout_module_ids]: https://user-images.githubusercontent.com/85675092/136855075-ea88cdd6-9559-4e2e-9fe3-7d9e3842c0f8.png
+[toolbox_block]: https://user-images.githubusercontent.com/85675092/136858579-7fdddea5-9eff-4da3-93b8-360662c7b920.png
