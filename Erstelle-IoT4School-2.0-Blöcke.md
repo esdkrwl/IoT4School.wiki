@@ -158,6 +158,21 @@ Hier muss noch mit `case 'iot_motor_init':` der Initialisierungsblock als Fall h
 Wenn ein spezielles Handling im Hauptloop gewünscht ist (z.B. wiederholtes Abfragen eines PIN-Zustandes),  
 muss ein entsprechender Fall in der darauffolgenden for-Schleife definiert werden.
 
+Als nächstes sind Anpassungen an der Datei `/var/www/html/BIPES/ui/core/code.js` notwendig, damit die Module wie folgt in der Toolbox auftauchen:
+![flyout_module_ids][flyout_module_ids]  
+Hierfür gibt es in der `code.js` eine Funktion `createFlyout`, zu der folgender, weiterer Fall hinzugefügt werden muss:
+``` 
+case 'motor':
+              var blockText = '<block type="iot_motor_get_module_id"><field name="NAME" variabletype="motor">';
+              blockText += variableModelList[i].name;
+              blockText += '</field></block>';
+              var block = Blockly.Xml.textToDom(blockText);
+              xmlList.push(block);
+              break;
+``` 
+Das Hinzufügen dieses Abschnittes geschieht unter Veränderung des Fallnamens, Blocktyps und Variabletyps bei den anderen Modulen analog. 
+ 
+
 [1]: https://github.com/esdkrwl/IoT4School/wiki
 [2]: https://github.com/BIPES/BIPES
 [3]: http://bipes.net.br/docs/get-started/create-block.html
@@ -183,3 +198,4 @@ muss ein entsprechender Fall in der darauffolgenden for-Schleife definiert werde
 [motor_set_speed_preview]: https://user-images.githubusercontent.com/85675092/136715281-7326c893-a1c9-4527-ac77-cfc57e94e86f.png
 [motor_get_module_id_block]: https://user-images.githubusercontent.com/85675092/136715854-b158b19f-fd4f-48d1-9100-f8a0b1cf120f.png
 [motor_get_module_id_preview]: https://user-images.githubusercontent.com/85675092/136715877-e68589f7-6023-403b-94d5-45eb6c6a5704.png
+[flyout_module_ids]: https://user-images.githubusercontent.com/85675092/136855075-ea88cdd6-9559-4e2e-9fe3-7d9e3842c0f8.png
