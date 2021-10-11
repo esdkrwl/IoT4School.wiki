@@ -193,12 +193,43 @@ Die Blockanbindung wird anhand des Initialisierungsblocks gezeigt:
 </category>   
 ```
 Entweder wird eine neue Kategorie (wie im Code zu sehen) erstellt oder der Block-Typ wird in eine vorhandene Kategorie eingebunden.  
-Darauf zu achten ist, dass der Name des Block-Typs exakt mit den Überschriften dieses Blocks aus `block_definitions.js` und  
-`generator_stubs.js` übereinstimmen. Die Gleichheit zwischen `block_definitions.js' und 'generator_stubs.js' ist durch die Verwendung  
-von [Google Block Factory][5] gegeben.
+Darauf zu achten ist, dass der Name des Block-Typs exakt mit den Überschriften dieses Blocks aus `block_definitions.js` und `generator_stubs.js` übereinstimmen.  
+Die Gleichheit zwischen `block_definitions.js` und `generator_stubs.js` ist durch die Verwendung von [Google Block Factory][5] gegeben.    
 
 Nach Einbindung sollte der Block in der Toolbox auftauchen:  
 ![toolbox_block][toolbox_block]
+
+### Optional: Hinterlegen von "Shadow Values"
+"Shadow Values" helfen dem Anwendenden dabei auf den ersten Blick zu sehen, die Einbindung welcher Blöcke/  
+Eingabe welcher Werte für die korrekte Funktion des Blockes nötig sind.
+Anhand des Initialisierungsblocks `iot_motor_init` wird die zusätzliche Einbindung der "Shadow Values" veranschaulicht:  
+```
+<category name="Motor" colour="185">
+  <block type="iot_motor_init">
+    <value name="i2c">
+      <shadow type="math_number">
+        <field name="NUM">0x30</field>
+      </shadow>
+    </value>
+    <value name="scl">
+      <shadow type="pinout">
+        <field name="PIN">5</field>
+      </shadow>
+    </value>
+    <value name="sda">
+      <shadow type="pinout">
+        <field name="PIN">4</field>
+      </shadow>
+    </value>
+  </block>
+      </category>
+```
+* `value name` = Name der Variable, die mit einem "Shadow Value" versehen werden soll
+* `shadow type` = Überschrift des Blocks, der als "Shadow Value" dienen soll
+* `field name` = Feld, welches für das "Shadowing" aus dem `shadow type` genommen werden soll  
+
+So sieht es für die Anwendenden aus:  
+![shadow_block][shadow_block]
 
 [1]: https://github.com/esdkrwl/IoT4School/wiki
 [2]: https://github.com/BIPES/BIPES
@@ -227,3 +258,4 @@ Nach Einbindung sollte der Block in der Toolbox auftauchen:
 [motor_get_module_id_preview]: https://user-images.githubusercontent.com/85675092/136715877-e68589f7-6023-403b-94d5-45eb6c6a5704.png
 [flyout_module_ids]: https://user-images.githubusercontent.com/85675092/136855075-ea88cdd6-9559-4e2e-9fe3-7d9e3842c0f8.png
 [toolbox_block]: https://user-images.githubusercontent.com/85675092/136858579-7fdddea5-9eff-4da3-93b8-360662c7b920.png
+[shadow_block]: https://user-images.githubusercontent.com/85675092/136860471-a235b418-304a-4928-bda7-a7df6d05eeb6.png
