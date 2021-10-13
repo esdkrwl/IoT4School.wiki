@@ -272,7 +272,7 @@ Anhand des Initialisierungsblocks `iot_motor_init` wird die zusätzliche Einbind
 So sieht es für die Anwendenden aus:  
 ![shadow_block][shadow_block]
 
-[1]: https://github.com/esdkrwl/IoT4School/wiki
+[1]: https://github.com/esdkrwl/IoT4School/wiki/Raspberry-Pi-Image
 [2]: https://github.com/BIPES/BIPES
 [3]: http://bipes.net.br/docs/get-started/create-block.html
 [4]: https://developers.google.com/blockly/guides/create-custom-blocks/define-blocks
