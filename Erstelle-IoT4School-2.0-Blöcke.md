@@ -158,7 +158,7 @@ Hier muss noch mit `case 'iot_motor_init':` der Initialisierungsblock als Fall h
 Wenn ein spezielles Handling im Hauptloop gewünscht ist (z.B. wiederholtes Abfragen eines PIN-Zustandes),  
 muss ein entsprechender Fall in der darauffolgenden for-Schleife definiert werden.
 
-Als nächstes sind Anpassungen an der Datei `/var/www/html/BIPES/ui/core/code.js` notwendig, damit die Module wie folgt in der Toolbox auftauchen:  
+Als nächstes sind Anpassungen an der Datei `/var/www/html/BIPES/ui/core/code.js` notwendig, damit die Modul-IDs wie folgt in der Toolbox auftauchen:  
 ![flyout_module_ids][flyout_module_ids]  
 Hierfür gibt es in der `code.js` eine Funktion `createFlyout`, zu der folgender, weiterer Fall hinzugefügt werden muss:
 ``` 
