@@ -127,7 +127,7 @@ Das gehashte Passwort können Sie mit der Maus kopieren, indem Sie die gewünsch
 
 | Passwort | Beschreibung                                                                 |
 |----------|------------------------------------------------------------------------------|
-| adminPW  | Passwort, welches für den Zugriff auf die Datenbankverwaltung gebraucht wird |  
+| adminPW  | Passwort, welches für den Zugriff auf die Datenbankverwaltung benötigt wird  |  
 
 ***
 Öffnen Sie den `File Manager`, navigieren Sie zum Pfad `/var/www/html/IoT4School` und öffnen die Datei `phpliteadmin.php`:  
