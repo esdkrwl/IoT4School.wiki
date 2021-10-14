@@ -48,7 +48,23 @@ Entpacken Sie die Datei und benennen diese zu `BIPES` um. (Alter Name war in die
 Diesen Ordner ersetzen Sie nun durch den Ordner `BIPES` im Verzeichnis `/var/www/html`.  
 Löschen Sie den alten Ordner, bevor sie diesen durch den neuen Ordner ersetzen.  
 Nun kann, wie oben bereits beschrieben, die `patch_bipes.py` ausgeführt werden.  
-Dies sollte fehlerfrei geschehen, da der Patchvorgang mit der Version getestet wurde.
+Dies sollte fehlerfrei geschehen, da der Patchvorgang mit der Version getestet wurde.  
+
+## Node-RED
+
+**Wichtiger Hinweis**:  
+Für diesen Abschnitt wird davon ausgegangen, dass das vorkonfigurierte IoT4School-Abbild verwendet wurde, welches [hier][2] heruntergeladen werden kann.  
+Sollten Sie dieses Abbild nicht verwenden und noch weitere Docker-Container parallel zu Node-RED aktiv haben, passen Sie die im Folgenden genannten  
+Befehle an Ihre Bedürfnisse an.  
+
+Öffnen Sie das Terminal und geben folgende Befehle ein (Bestätigen Sie jede Zeile einzeln mithilfe der Enter-Taste):  
+```
+sudo docker kill $(docker ps -q)
+sudo docker rm -f $(docker ps -a -q)
+sudo docker image prune -a
+sudo docker pull nodered/node-red
+sudo docker-compose -f docker-compose.yaml up -d --remove-orphans --build
+```  
 
 [1]: https://github.com/esdkrwl/IoT4School/tree/v2/Raspberry/home/pi/BIPES
 [2]: https://github.com/esdkrwl/IoT4School/wiki/Raspberry-Pi-Image
