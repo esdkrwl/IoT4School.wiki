@@ -39,9 +39,7 @@ Verbinden Sie benötigte Peripherie wie Maus und Tastatur per USB mit dem Raspbe
 Schließen Sie den Raspberry Pi mit einem HDMI-Kabel an einen Monitor an und versorgen diesen mithilfe eines 5V Micro-USB-Netzteil mit Strom.  
 Das Gerät sollte automatisch starten und nach der Erstinitialisierung sollten Sie die Benutzeroberfläche sehen.  
 
-Voreingestellt im Image ist die feste IP-Adresse 192.168.178.10 und als Standardgateway sowie für die Namensauflösung ist der Router mit der  
-IP-Adresse 192.168.178.1 hinterlegt.
-Um diese Einstellung nachzuvollziehen, klicken Sie auf den `File Manager` in der oberen, linken Ecke der Benutzeroberfläche:  
+Voreingestellt im Image ist die feste IP-Adresse 192.168.178.10 und als Standardgateway sowie für die Namensauflösung ist der Router mit der IP-Adresse 192.168.178.1 hinterlegt. Um diese Einstellung nachzuvollziehen, klicken Sie auf den `File Manager` in der oberen, linken Ecke der Benutzeroberfläche:  
 ![file_manager][file_manager]
 
 Navigieren Sie zum Ordner `etc` und öffnen die Datei `dhcpcd.conf`:  
