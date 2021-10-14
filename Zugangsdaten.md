@@ -39,5 +39,92 @@ Um Informationen darüber zu erhalten, wieso es sinnvoll sein kann, den Benutzer
 
 ## Node-RED
 
+<table>
+<thead>
+  <tr>
+    <th>Port (Instanz)</th>
+    <th>Benutzername</th>
+    <th>Passwort</th>
+    <th>Beschreibung</th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td rowspan="2">1884 (Gruppe1)</td>
+    <td>Gruppe1</td>
+    <td>password</td>
+    <td>Benutzer mit uneingeschränktem Zugriff auf die Node-RED-Instanz</td>
+  </tr>
+  <tr>
+    <td>Gast</td>
+    <td>password</td>
+    <td>Benutzer, der nur Lesezugriff hat</td>
+  </tr>
+  <tr>
+    <td rowspan="2">1885 (Gruppe2)</td>
+    <td>Gruppe2</td>
+    <td>password</td>
+    <td>Benutzer mit uneingeschränktem Zugriff auf die Node-RED-Instanz</td>
+  </tr>
+  <tr>
+    <td>Gast</td>
+    <td>password</td>
+    <td>Benutzer, der nur Lesezugriff hat</td>
+  </tr>
+  <tr>
+    <td rowspan="2">1886 (Gruppe3)</td>
+    <td>Gruppe3</td>
+    <td>password</td>
+    <td>Benutzer mit uneingeschränktem Zugriff auf die Node-RED-Instanz</td>
+  </tr>
+  <tr>
+    <td>Gast</td>
+    <td>password</td>
+    <td>Benutzer, der nur Lesezugriff hat</td>
+  </tr>
+  <tr>
+    <td rowspan="2">1887 (Gruppe4)</td>
+    <td>Gruppe4</td>
+    <td>password</td>
+    <td>Benutzer mit uneingeschränktem Zugriff auf die Node-RED-Instanz</td>
+  </tr>
+  <tr>
+    <td>Gast</td>
+    <td>password</td>
+    <td>Benutzer, der nur Lesezugriff hat</td>
+  </tr>
+  <tr>
+    <td rowspan="2">1888 (Gruppe5)</td>
+    <td>Gruppe5</td>
+    <td>password</td>
+    <td>Benutzer mit uneingeschränktem Zugriff auf die Node-RED-Instanz</td>
+  </tr>
+  <tr>
+    <td>Gast</td>
+    <td>password</td>
+    <td>Benutzer, der nur Lesezugriff hat</td>
+  </tr>
+</tbody>
+</table>
+
+***
+
+Zum Ändern der Zugangsdaten für die Node-RED-Instanzen öffnen Sie den `File Manager`.  
+Navigieren Sie zum Dateipfad `/home/pi/node-red/groupX` (X durch die jeweilige Nr. der Instanz, die geändert werden soll, ersetzen).  
+Öffnen Sie die Datei `settings.js`:
+![filemanager_node_red][filemanager_node_red]  
+
+Suchen Sie den Abschnitt "Securing Node-RED" und ersetzen Sie das Passwort mit einem beliebigen, gehashten Passwort in der Zeile `password` für den gewünschten User:
+![settings_node_red][settings_node_red]  
+Achten Sie darauf, dass sie die Anführungszeichen am Anfang und am Ende der Zeile nicht versehentlich löschen!
+
+Um ein beliebiges Passwort zu hashen, öffnen Sie das Terminal und geben folgenden Befehl ein:  
+`node-red admin hash-pw BELIEBIGESPASSWORT` (Ersetzen Sie "BELIEBIGESPASSWORT" durch ein Passwort Ihrer Wahl)  
+![hash_node_red][hash_node_red]   
+Das gehashte Passwort können Sie mit der Maus kopieren, indem Sie die gewünschte Zeile markieren und mithilfe des Kontextmenüs, welches sie mit einem Rechtsklick auslösen, kopieren.
+
 [raspbi_terminal]: https://user-images.githubusercontent.com/85675092/137394871-d21e840b-c22e-41c1-a9ce-d7b803634f65.png
+[filemanager_node_red]: https://user-images.githubusercontent.com/85675092/137399684-4a799361-554c-4f15-8608-b7b6aa3f5b25.png
+[settings_node_red]: https://user-images.githubusercontent.com/85675092/137400439-62a1a288-d0cd-4e5c-85df-66faf8d06c83.png
+[hash_node_red]: https://user-images.githubusercontent.com/85675092/137401154-4be1d733-396f-45c7-8b81-0220086e1273.png
 [1]: https://www.thefastcode.com/de-eur/article/why-you-shouldn-t-log-into-your-linux-system-as-root
