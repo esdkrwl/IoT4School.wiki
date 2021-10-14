@@ -21,8 +21,8 @@ Aktivieren Sie den "root" Account sowie den Zugriff per SSH (auch für den "root
 Dieser wird genutzt, um das Transferieren der Daten an späterer Stelle zu vereinfachen.  
 Die einzelnen Schritte, die dafür nötig sind, können unter anderem hier nachgelesen werden: [Root und SSH aktivieren][2]
 
-Stellen Sie mithilfe des Befehls "sudo nano /etc/dhcpcd.conf" eine statische IP für den Raspberry Pi ein, damit dieser unter der selben Adresse erreichbar bleibt.  
-Hierfür müssen Sie in der Datei /etc/dhcpcd.conf folgendes eintragen:  
+Stellen Sie mithilfe des Befehls `sudo nano /etc/dhcpcd.conf` eine statische IP für den Raspberry Pi ein, damit dieser unter der selben Adresse erreichbar bleibt.  
+Hierfür müssen Sie in der Datei `/etc/dhcpcd.conf` Folgendes eintragen:  
 ```
 \# Example static IP configuration:
 interface eth0
