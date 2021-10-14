@@ -7,6 +7,7 @@
 - IoT4School 2.0:
     - [Raspberry Pi Image](Raspberry-Pi-Image)
     - [Vorkonfigurierte Zugangsdaten](https://github.com/esdkrwl/IoT4School/wiki/Zugangsdaten)
+    - [Hilfstabelle PIN- und I2C-Belegung der Wemos Shields](https://github.com/esdkrwl/IoT4School/wiki/Hilfstabelle-PIN-Belegung-und-I2C-Adressen)
     - Anleitungen:
         - [Raspberry Einrichtung ohne Image [Für erfahrene Anwendende]](https://github.com/esdkrwl/IoT4School/wiki/Raspberry-Pi-Einrichtung-ohne-Image)
         - [Raspberry Einrichtung mit Image [Für Einsteigende]](https://github.com/esdkrwl/IoT4School/wiki/Raspberry-Pi-Einrichtung-mit-Image)
