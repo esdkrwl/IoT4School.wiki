@@ -34,9 +34,8 @@ Die Dauer des Vorgangs hängt stark von der Geschwindigkeit der SD-Karte und des
 
 ## Netzwerkkonfiguration
 
-Nachdem das Abbild aufgespielt wurde, entfernen Sie die microSD Karte aus ihrem PC und legen Sie diese in den Raspberry Pi ein.  
-Verbinden Sie benötigte Peripherie wie Maus und Tastatur per USB mit dem Raspberry Pi.    
-Schließen Sie den Raspberry Pi mit einem HDMI-Kabel an einen Monitor an und versorgen diesen mithilfe eines 5V Micro-USB-Netzteil mit Strom.  
+Nachdem das Abbild aufgespielt wurde, entfernen Sie die microSD Karte aus ihrem PC und legen Sie diese in den Raspberry Pi ein. Verbinden Sie benötigte Peripherie wie Maus und Tastatur per USB mit dem Raspberry Pi.  
+Schließen Sie den Raspberry Pi mit einem HDMI-Kabel an einen Monitor an und mithilfe eines 5V Micro-USB-Netzteil an die Stromzufuhr.  
 Das Gerät sollte automatisch starten und nach der Erstinitialisierung sollten Sie die Benutzeroberfläche sehen.  
 
 Voreingestellt im Image ist die feste IP-Adresse 192.168.178.10 und als Standardgateway sowie für die Namensauflösung ist der Router mit der IP-Adresse 192.168.178.1 hinterlegt. Um diese Einstellung nachzuvollziehen, klicken Sie auf den `File Manager` in der oberen, linken Ecke der Benutzeroberfläche:  
