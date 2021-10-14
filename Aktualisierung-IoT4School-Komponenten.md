@@ -61,16 +61,40 @@ Befehle an Ihre Bedürfnisse an.
 ```
 sudo docker kill $(docker ps -q)
 sudo docker rm -f $(docker ps -a -q)
-sudo docker image prune -a
+``` 
+```sudo docker image prune -a```  
+(Mit `y` bestätigen)
+``` 
 sudo docker pull nodered/node-red
 sudo docker-compose -f docker-compose.yaml up -d --remove-orphans --build
 ```  
 
+## Node-RED IoT4School-Nodes
+
+Greifen Sie auf die IoT4School-Website mittels (HOSTNAME/) bzw. der IP-Adresse zu.
+
+Navigieren Sie über den Reiter `Node-RED` zu einer beliebigen Node-RED Instanz und melden sich dort mit den entsprechenden Zugangsdaten an.  
+(Wenn Sie die settings.js nicht angepasst haben, finden Sie die Zugangsdaten [hier][4].)
+![iot4school_website][iot4school_website]
+
+Klicken sie auf das "Hamburger"-Menü und wählen Sie den Punkt "Palette verwalten" aus:  
+![palette_verwaltung][palette_verwaltung]
+
+Unter Palette -> Installation suchen Sie nach "iot4school" und klicken Sie für den Eintrag "node-red-contrib-iot4school" auf den Button "Aktualisierung auf ...":  
+![palette_aktualisierung][palette_aktualisierung]
+
+Damit die Änderungen für alle Node-RED Instanzen gültig werden, müssen diese mit folgendem Befehl neu gestartet werden:  
+`docker restart $(docker ps -a -q)`  
+
 [1]: https://github.com/esdkrwl/IoT4School/tree/v2/Raspberry/home/pi/BIPES
 [2]: https://github.com/esdkrwl/IoT4School/wiki/Raspberry-Pi-Image
 [3]: https://github.com/BIPES/BIPES/releases
+[4]: https://github.com/esdkrwl/IoT4School/wiki/Zugangsdaten
 [github_download_code]: https://user-images.githubusercontent.com/85675092/137404164-1e123286-07f9-4582-a4c5-8fbf2a61708d.png
 [file_manager_bipes]: https://user-images.githubusercontent.com/85675092/137405938-6246a282-90b7-4668-8e51-de7632725a37.png
 [file_manager_bipes_new]: https://user-images.githubusercontent.com/85675092/137406294-dc03c327-b360-45ac-a017-1314d3a34e22.png
 [patch_script]: https://user-images.githubusercontent.com/85675092/137406853-938ba1d9-406e-4008-85ef-f2316ad3da0e.png
 [bipes_release_page]: https://user-images.githubusercontent.com/85675092/137407358-87a0f355-d025-47a8-8a3e-18c36d340eb1.png
+[iot4school_website]: https://user-images.githubusercontent.com/85675092/137213990-e9077c18-3abf-46bf-8f2d-6b64ea0b7308.png
+[palette_verwaltung]: https://user-images.githubusercontent.com/85675092/137239660-c9ac6e6c-4158-4b6e-8e52-5438fe6f3c4d.png
+[palette_aktualisierung]: https://user-images.githubusercontent.com/85675092/137409901-2fe94a31-6f84-40dd-8ab2-4f2a7dd846ca.png
