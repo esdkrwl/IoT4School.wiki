@@ -16,8 +16,8 @@ Download (Mirror STRATO): https://my.hidrive.com/lnk/Zs0TAvsO
 Eine Liste der vorkonfigurierten Zugangsdaten (und wie diese angepasst werden können) befindet sich im Wiki:  
 [Zugangsdaten](https://github.com/esdkrwl/IoT4School/wiki/Zugangsdaten)
 
-Netzwerk Zugang und IP-Adresse können bei Bedarf noch manuell angepasst werden! Eine Anleitung hierzu befindet sich ebenfalls im Wiki:  
-[Raspberry Pi Einrichtung mit Image](https://github.com/esdkrwl/IoT4School/wiki/Raspberry-Pi-Einrichtung-mit-Image)
+Netzwerk Zugang und IP-Adresse können bei Bedarf noch manuell angepasst werden!  
+Eine Anleitung hierzu befindet sich ebenfalls im Wiki: [Raspberry Pi Einrichtung mit Image](https://github.com/esdkrwl/IoT4School/wiki/Raspberry-Pi-Einrichtung-mit-Image)
 
 
 ***
