@@ -41,7 +41,7 @@ Das Gerät sollte automatisch starten und nach der Erstinitialisierung sollten S
 
 Voreingestellt im Image ist die feste IP-Adresse 192.168.178.10 und als Standardgateway sowie für die Namensauflösung ist der Router mit der  
 IP-Adresse 192.168.178.1 hinterlegt.
-Um diese Einstellung nachzuvollziehen, klicken Sie auf den `File Manager` in der oberen, linken Ecke der Benutzeroberfläche:
+Um diese Einstellung nachzuvollziehen, klicken Sie auf den `File Manager` in der oberen, linken Ecke der Benutzeroberfläche:  
 ![file_manager][file_manager]
 
 Navigieren Sie zum Ordner `etc` und öffnen die Datei `dhcpcd.conf`:  
