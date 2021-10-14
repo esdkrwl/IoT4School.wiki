@@ -127,7 +127,7 @@ Werden diese bereits anderweitig verwendet, sollten nun die Ports in der Datei `
 Wird der Websocket-Port angepasst, muss folgende Zeile in `/var/www/html/IoT4School/js/mqtt_blink.js` ebenfalls angepasst werden:  
 `var MQTT_CLIENT_PORT = 9001;` (9001 muss durch den neu definierten Port ersetzt werden)
 
-Für die Integratrion von BIPES sowie der IoT4School-Blöcke folgender Befehl im Verzeichnis `/home/pi` ausgeführt werden:  
+Für die Integration von BIPES sowie der IoT4School-Blöcke folgenden Befehl im Verzeichnis `/home/pi` ausgeführen:  
 ```
 cd /home/pi
 python3 patch_bipes.py
@@ -140,10 +140,10 @@ Navigieren Sie über den Reiter `Node-RED` zu einer beliebigen Node-RED Instanz 
 (Wenn Sie die settings.js nicht angepasst haben, finden Sie die Zugangsdaten [hier][5].)
 ![iot4school_website][iot4school_website]
 
-Klicken sie auf das "Hamburger"-Menü und wählen sie den Punkt "Palette verwalten" aus:  
+Klicken sie auf das "Hamburger"-Menü und wählen Sie den Punkt "Palette verwalten" aus:  
 ![palette_verwaltung][palette_verwaltung]
 
-Unter Palette -> Installation suchen Sie nach "iot4school" und klicken sie für den Eintrag "node-red-contrib-iot4school" auf den Button "Installieren":
+Unter Palette -> Installation suchen Sie nach "iot4school" und klicken Sie für den Eintrag "node-red-contrib-iot4school" auf den Button "Installieren":  
 ![palette_installation][palette_installation]
 
 Damit die Änderungen für alle Node-RED Instanzen gültig werden, müssen diese mit folgendem Befehl neu gestartet werden:  
