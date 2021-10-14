@@ -8,5 +8,6 @@
     - [Vorkonfigurierte Zugangsdaten](https://github.com/esdkrwl/IoT4School/wiki/Zugangsdaten)
     - Anleitungen:
         - [Blöcke für IoT4School entwickeln und einbinden [WIP]](https://github.com/esdkrwl/IoT4School/wiki/Erstelle-IoT4School-2%2E0-Bl%C3%B6cke)
-        - [Raspberry Einrichtung ohne Image [Für Erfahrene Anwendende]](https://github.com/esdkrwl/IoT4School/wiki/Raspberry-Pi---Einrichtung-ohne-Image)
+        - [Raspberry Einrichtung ohne Image [Für erfahrene Anwendende]](https://github.com/esdkrwl/IoT4School/wiki/Raspberry-Pi-Einrichtung-ohne-Image)
+        - [Raspberry Einrichtung mit Image [Für Einsteigende]](https://github.com/esdkrwl/IoT4School/wiki/Raspberry-Pi-Einrichtung-mit-Image)
         - [Aktualisierung der IoT4School 2.0 Komponenten](https://github.com/esdkrwl/IoT4School/wiki/Aktualisierung-IoT4School-Komponenten)
