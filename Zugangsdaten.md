@@ -121,10 +121,27 @@ Achten Sie darauf, dass sie die Anführungszeichen am Anfang und am Ende der Zei
 Um ein beliebiges Passwort zu hashen, öffnen Sie das Terminal und geben folgenden Befehl ein:  
 `node-red admin hash-pw BELIEBIGESPASSWORT` (Ersetzen Sie "BELIEBIGESPASSWORT" durch ein Passwort Ihrer Wahl)  
 ![hash_node_red][hash_node_red]   
-Das gehashte Passwort können Sie mit der Maus kopieren, indem Sie die gewünschte Zeile markieren und mithilfe des Kontextmenüs, welches sie mit einem Rechtsklick auslösen, kopieren.
+Das gehashte Passwort können Sie mit der Maus kopieren, indem Sie die gewünschte Zeile markieren und mithilfe des Kontextmenüs, welches sie mit einem Rechtsklick auslösen, kopieren.  
+
+## phpLiteAdmin
+
+| Passwort | Beschreibung                                                                 |
+|----------|------------------------------------------------------------------------------|
+| adminPW  | Passwort, welches für den Zugriff auf die Datenbankverwaltung gebraucht wird |  
+
+***
+Öffnen Sie den `File Manager`, navigieren Sie zum Pfad `/var/www/html/IoT4School` und öffnen die Datei `phpliteadmin.php`:  
+![filemanager_phpliteadmin][filemanager_phpliteadmin]    
+
+Suchen Sie die Zeile `$password` und ersetzen `adminPW` durch das gewünschte, neue Passwort:  
+![settings_phpliteadmin][settings_phpliteadmin]  
+
 
 [raspbi_terminal]: https://user-images.githubusercontent.com/85675092/137394871-d21e840b-c22e-41c1-a9ce-d7b803634f65.png
 [filemanager_node_red]: https://user-images.githubusercontent.com/85675092/137399684-4a799361-554c-4f15-8608-b7b6aa3f5b25.png
 [settings_node_red]: https://user-images.githubusercontent.com/85675092/137400439-62a1a288-d0cd-4e5c-85df-66faf8d06c83.png
 [hash_node_red]: https://user-images.githubusercontent.com/85675092/137401154-4be1d733-396f-45c7-8b81-0220086e1273.png
+[filemanager_phpliteadmin]: https://user-images.githubusercontent.com/85675092/137402290-344c2df2-4048-4851-b7fb-ebc06ab62ea1.png
+[settings_phpliteadmin]: https://user-images.githubusercontent.com/85675092/137402564-e0ae9025-0af9-4f46-ba07-193fa691fc1a.png
+
 [1]: https://www.thefastcode.com/de-eur/article/why-you-shouldn-t-log-into-your-linux-system-as-root
