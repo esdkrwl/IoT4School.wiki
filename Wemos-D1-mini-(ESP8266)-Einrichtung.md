@@ -43,6 +43,7 @@ Die Firmware-Datei endet auf `.bin` und befindet sich im Ordner `Micropython Fir
 Sollten mehrere Firmware-Dateien vorhanden sein, wählen Sie anhand der Namensgebung die neueste Version aus.  
 
 Die restlichen Einstellungen können Sie so beibehalten. Mit einem Klick auf den `Install`-Button wird die Micropython-Firmware geflasht.  
+Erscheint die Meldung `Done!`, schließen Sie die beiden Fenster, um wieder zum Thonny-Hauptfenster zu gelangen.  
 
 
 
