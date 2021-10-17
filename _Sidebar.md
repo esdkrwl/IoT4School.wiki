@@ -14,4 +14,6 @@
         - [Wemos D1 Mini Ersteinrichtung und Konfiguration](https://github.com/esdkrwl/IoT4School/wiki/Wemos-D1-mini-(ESP8266)-Einrichtung)
         - [Einführung in das blockbasierte Programmieren mit BIPES und Node-RED](https://github.com/esdkrwl/IoT4School/wiki/Einf%C3%BChrung-in-das-blockbasierte-Programmieren-mit-BIPES-und-Node-RED)
         - [Aktualisierung der IoT4School 2.0 Komponenten](https://github.com/esdkrwl/IoT4School/wiki/Aktualisierung-IoT4School-Komponenten)
+    - Für Entwickelnde:
         - [Blöcke für IoT4School entwickeln und einbinden](https://github.com/esdkrwl/IoT4School/wiki/Erstelle-IoT4School-2%2E0-Bl%C3%B6cke)
+        - [Anpassungen an der Micropython-Firmware vornehmen](https://github.com/esdkrwl/IoT4School/wiki/Erzeugen-einer-eigenen-MicroPython-Firmware)
