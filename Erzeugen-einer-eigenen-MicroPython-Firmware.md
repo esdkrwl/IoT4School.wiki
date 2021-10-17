@@ -14,10 +14,12 @@ Der Prozess des Baus dieser Werkzeugkette, lässt sich aus folgenden, beiden Git
 
 Des weiteren ist [hier][3] ein englisches Video zu finden, welches diesen Prozess veranschaulicht.  
 
-Um sich den Bau der Werkzeugkette zu sparen, wurde ein Image erstellt, welches die vorkompilierte Werkzeugkette bereits enthält:  
-[Download][4]
-Download Mirror
+Um sich den Bau der Werkzeugkette zu sparen, wurde ein Systemabbild auf Basis von Ubuntu Server 20.04 LTS für VirtualBox erstellt, welches die vorkompilierte Werkzeugkette bereits enthält:  
+Download: https://cloudstorage.elearning.uni-oldenburg.de/s/BnjBsXTpgFCeXMH  
+Download (Mirror STRATO): LINK FOLGT  
 
+Binden Sie dieses Image in VirtualBox ein.  
+Voraussetzung  hie
 
 [1]: https://github.com/esdkrwl/IoT4School/tree/v2/Micropython%20Firmware
 [2]: https://github.com/esdkrwl/IoT4School/tree/v2/esp8266/frozen
