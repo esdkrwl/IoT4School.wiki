@@ -21,7 +21,7 @@ Stecken Sie einen Wemos D1 mini Mikrocontroller mit einem 1-Button Shield zusamm
 Den zweiten Mikrocontroller verbinden Sie mit dem RGB LED Shield.  
 BILD
 
-Verbinden Sie beide Mikrocontroller mit einer Stromquelle und überprüfen Sie, ob Sie diese in der IoT4School-Datenbank mit dem Verbindungsstatus "Verbunden" sehen können. (Dieser Prüfvorgang wurde an dieser Stelle bereits erläutert: [Wemos D1 mini - Abschluss der Konfiguration][6])
+Verbinden Sie beide Mikrocontroller mit einer Stromquelle und überprüfen Sie, ob Sie diese in der IoT4School-Datenbank mit dem Verbindungsstatus "Verbunden" sehen können. (Dieser Prüfvorgang bereits hier erläutert: [Wemos D1 mini - Abschluss der Konfiguration][6])
 
 Greifen Sie auf die IoT4School-Website zu und navigieren Sie zum Reiter BIPES.  
 Mit einem Klick auf den Button werden Sie auf die BIPES-Oberfläche weitergeleitet.  
@@ -52,6 +52,51 @@ Um herauszufinden, welche PIN-Nummer oder I2C-Adresse ihr Shield verwendet, wurd
 Die Hilfstabelle gibt Ihnen einen Überblick über die Kompatibilität der Shields untereinander, wenn Sie mehrere Shields mit einem Mikrocontroller kombinieren wollen.  
 Außerdem erhalten Sie dort eine Erklärung, wie Sie den verwendeten PIN durch das Zusammenlöten zweier Kontaktpunkte verändern können.  
 
+Nun müssen Sie sich mit dem Mikrocontroller verbinden, um den, aus den Blöcken generierten, Code, zu übertragen.  
+Klicken Sie hierfür auf das WLAN-Symbol ![wlan_symbol][wlan_symbol] im oberen Bereich der Benutzeroberfläche.  
+
+Unter Network geben Sie die entsprechenden Zugangsdaten ein, die sie während der Erstkonfiguration Ihres Mikrocontrollers hinterlegt haben:  
+![bipes_network][bipes_network]  
+* `wemos1` ersetzen Sie durch die von Ihnen gewählte Geräte-ID (Diese können Sie auch aus der Datenbank ablesen)
+  * Alternativ ist auch die Eingabe der IP-Adresse möglich, jedoch ist dieser Weg umständlicher (Ebenfalls aus der Datenbank ablesbar)
+* Bei `Password` geben Sie das `webrepl_password`, welches Sie in der `device_config.json` hinterlegt haben (Standard-Passwort: 123)  
+
+Bestätigen Sie ihre Eingabe mit einem Klick auf den Button `Network` (über der Zeile Address) und wechseln Sie zum Reiter `Console`.  
+Folgende Meldung sollte in der Konsole sichtbar sein:   
+![webrepl_success][webrepl_success]  
+
+Erhalten Sie hingegen folgende Meldung, war die Verbindung zum Gerät initial erfolgreich, wurde aber aufgrund eines falschen Passwortes wieder getrennt:  
+![webrepl_fail][webrepl_fail]
+
+Aktuell befindet sich das Gerät noch in einer Dauerschleife, die zunächst gestoppt werden muss, damit das Empfangen von Eingaben über die WebREPL-Konsole empfangen kann.  
+Drücken Sie hierfür auf den Button `Stop running program`:  
+![stop_running_program][stop_running_program] 
+
+Wechseln Sie zum Reiter `Files` und wählen links im `File Manager` das erste Projekt mit dem Kennzeichner `automatic` im Bereich `Blocks to code` aus:
+<img src="https://user-images.githubusercontent.com/85675092/137647842-cf57e7ed-c1d1-4699-9cdb-0bba605b57b8.png" width="1000">  
+
+Verändern Sie den Titel des Projekts zu `main.py` und klicken Sie im Anschluss auf den Button `Save a copy`:
+<img src="https://user-images.githubusercontent.com/85675092/137647977-b68de714-6ece-4481-8781-21c94eb72827.png" width="800">  
+
+Links im File-Manager erhalten Sie eine Bestätigung, dass die Datei auf den Mikrocontroller übertragen wurde und gleichzeitig werden die Daten angezeigt, die sich aktuell auf dem Gerät befinden:  
+<img src="https://user-images.githubusercontent.com/85675092/137648056-f5bf600f-ca6a-454f-be28-793e628425c5.png" width="200">  
+Über das "Aktualisieren-Symbol" können Sie sich auch die Dateien auf dem Gerät anzeigen lassen, ohne vorher etwas übertragen zu müssen.  
+
+Außerdem können Sie über den File-Manager direkte Änderungen an den Dateien vornehmen, die sich auf dem Gerät befinden.  
+Wählen Sie hierfür die Datei aus, die sie bearbeiten wollen, nehmen sie Änderungen im Bearbeitungsfenster vor und bestätigen diese mit Klick auf den `Save`-Button.  
+
+Wechseln Sie nun zurück zum Reiter `Console` und betätigen den Button `Soft reset device`, damit der Mikrocontroller neustartet und die Änderungen wirksam werden.  
+
+Nach Neustart werden sie automatisch wieder mit dem Gerät per WebREPL verbunden, sodass sie theoretisch erneut das laufende Programm stoppen könnten, um noch nachträglich weitere Dateien zu übertragen.  
+
+Über die WebREPL werden auch Ausgaben des Gerätes angezeigt, wenn z.B. Daten zur Verarbeitung empfangen oder verschickt wurden.  
+Dies können Sie nachvollziehen, in dem sie über die IoT4School-Datenbank einen Blink-Befehl an den Mikrocontroller senden.
+
+In der WebREPL-Konsole erscheint folgende Ausgabe:  
+![weprepl_blink][weprepl_blink]
+
+
+
 
 
   
@@ -65,3 +110,9 @@ Außerdem erhalten Sie dort eine Erklärung, wie Sie den verwendeten PIN durch d
 [6]: https://github.com/esdkrwl/IoT4School/wiki/Wemos-D1-mini-(ESP8266)-Einrichtung#abschluss-der-konfiguration
 
 [iot_setup_block]: https://user-images.githubusercontent.com/85675092/137645681-0a5df423-326a-4771-a5be-208a8b1b495b.png 
+[wlan_symbol]: https://user-images.githubusercontent.com/85675092/137646918-94db59cd-510c-46d7-b151-d09dba4bcf9a.png
+[bipes_network]: https://user-images.githubusercontent.com/85675092/137647009-c6349c10-a898-4336-8703-905e51443bd7.png
+[webrepl_fail]: https://user-images.githubusercontent.com/85675092/137647486-3b828d55-7f66-429b-a081-a3a7447d5c54.png
+[webrepl_success]: https://user-images.githubusercontent.com/85675092/137647525-8c704572-5837-4d44-bbdf-44e94706cae0.png
+[weprepl_blink]: https://user-images.githubusercontent.com/85675092/137648541-f3019036-4354-4403-93b3-e4f8fa4c5c1b.png
+[stop_running_program]: https://user-images.githubusercontent.com/85675092/137647635-320e7fed-0c60-40e9-a0ce-79d6cdd1eefa.png
