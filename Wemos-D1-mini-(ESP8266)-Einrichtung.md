@@ -19,7 +19,7 @@ Für Windows- und Mac-Systeme sollte die Anleitung analog durchzuführen sein, j
 (Für Mac nur nötig, falls die Betriebssystem Version älter als 10.14 Mojave. Siehe [hier][3].)  
 
 ## Ersteinrichtung
-### Überschreiben der Micropython-Firmware
+### Überschreiben der MicroPython-Firmware
 Wenn noch nicht durchgeführt, laden Sie sich den kompletten Inhalt des Repositories als `.zip` herunter und speichern diesen auf Ihrem PC oder Raspberry Pi:  
 ![github_download_code][github_download_code]  
 Entpacken Sie das Verzeichnis und kopieren die entpackten Dateien auf den Raspberry Pi oder Ihrem PC.  
@@ -46,10 +46,10 @@ Sollte eine Fehlermeldung `Can't find esptool` erscheinen, folgen Sie den Thonny
 Wenn das Tool installiert ist, sollte folgendes Fenster erscheinen:  
 ![thonny_firmware_flash][thonny_firmware_flash]  
 Wählen Sie wieder als Port `USB Serial` aus und navigieren über den Button `Browse...` zum heruntergeladenen und entpackten Repository.  
-Die Firmware-Datei endet auf `.bin` und befindet sich im Ordner `Micropython Firmware`.  
+Die Firmware-Datei endet auf `.bin` und befindet sich im Ordner `MicroPython Firmware`.  
 Sollten mehrere Firmware-Dateien vorhanden sein, wählen Sie anhand der Namensgebung die neueste Version aus.  
 
-Die restlichen Einstellungen können Sie so beibehalten. Mit einem Klick auf den `Install`-Button wird die Micropython-Firmware geflasht.  
+Die restlichen Einstellungen können Sie so beibehalten. Mit einem Klick auf den `Install`-Button wird die MicroPython-Firmware geflasht.  
 Erscheint die Meldung `Done!`, schließen Sie die beiden Fenster, um wieder zum Thonny-Hauptfenster zu gelangen.  
 
 ### Übertragen der IoT4School Python-Skripte
@@ -135,11 +135,11 @@ Da Sie erfolgreich Ihren ersten Mikrocontroller in die IoT4School-Umgebung integ
 
 Die Aktualisierung des Gerätes geschieht analog zur Ersteinrichtung.  
 Laden Sie sich die aktuellste Version des Repositories herunter und führen folgende Schritte aus:    
-* [Aktualisierung der Micropython-Firmware][6]  
+* [Aktualisierung der MicroPython-Firmware][6]  
 * [Aktualisierung der Wemos D1 mini Python-Skripte][7]
 
 Nicht bei jedem Update der Python-Skripte ist auch ein Update der Firmware erforderlich.  
-Ein Update der Firmware ist nur erforderlich, wenn neue Module entwickelt wurden, dessen Bibliotheken in die Micropython-Firmware integriert wurden.  
+Ein Update der Firmware ist nur erforderlich, wenn neue Module entwickelt wurden, dessen Bibliotheken in die MicroPython-Firmware integriert wurden.  
 Die Module können Sie in diesem Fall erst nutzen, sobald sie ein Update auf eine neue Firmware-Version durchgeführt haben.  
 
 [1]: https://thonny.org/
