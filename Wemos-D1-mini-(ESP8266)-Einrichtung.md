@@ -75,6 +75,7 @@ Achten Sie auf die eckigen Klammern um den Namen der Datei! Sollten diese fehlen
 In dieser Datei lassen sich folgende Dinge konfigurieren:  
 * name (Hostname, mit dem sich das Gerät am MQTT-Server anmeldet. Außerdem Name des Zugriffspunkts bei fehlgeschlagener WLAN- bzw. MQTT-Verbindung.)
 * ap_mode_password (Passwort, mit dem man sich mit dem Gerät im Zugriffspunkt-Modus verbinden kann.)
+* webrepl_password (Passwort für den kabellosen Zugriff auf den Mikrocontroller, sobald sich dieser am MQTT-Server angemeldet hat)
 * wireless_config (Hier lassen sich die SSID und das Passwort des Netzwerks eintragen, mit dem sich der Mikrocontroller verbinden soll.)
 * mqtt_settings (Angabe des MQTT-Servers sowie des MQTT-Ports. Bei Verwendung des IoT4School-Images muss an dieser Stelle nichts angepasst werden.)  
 
