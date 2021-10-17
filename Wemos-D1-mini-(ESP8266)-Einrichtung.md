@@ -2,17 +2,24 @@
 
 Diese Anleitung beschreibt den Vorgang der Ersteinrichtung des Wemos D1 mini Mikrocontrollers mithilfe von [Thonny][1],  
 einer integrierten Entwicklungsumgebung für Python.  
+
+Voraussetzung dieser Anleitung ist ein für IoT4School vorbereiteter Raspberry Pi.  
+
+Um ihren Raspberry Pi für IoT4School vorzubereiten, folgen Sie den Schritten einer der beiden Anleitungen:  
+* [Raspberry Einrichtung mit Image [Für Einsteigende]](https://github.com/esdkrwl/IoT4School/wiki/Raspberry-Pi-Einrichtung-mit-Image)  
+* [Raspberry Einrichtung ohne Image [Für erfahrene Anwendende]](https://github.com/esdkrwl/IoT4School/wiki/Raspberry-Pi-Einrichtung-ohne-Image)  
+
 Wurde das IoT4School-Abbild verwendet, ist [Thonny][1] bereits auf dem Raspberry Pi installiert.  
 Auch müssen keine USB-Treiber installiert werden, da diese schon im Betriebssystem integriert sind.  
 
-Die Anleitung bezieht beschreibt daher die Erstkonfiguration und die Aktualisierung mit dem Raspberry Pi.  
+Die Anleitung bezieht beschreibt daher die Erstkonfiguration und die Aktualisierung mithilfe des Raspberry Pis.  
 Für Windows- und Mac-Systeme sollte die Anleitung analog durchzuführen sein, jedoch sind hier folgende, zusätzliche Schritte auszuführen:  
 * Installation von Thonny ([LINK][1]), falls nicht installiert (Für weitere Informationen zur Installation siehe [hier][2])
 * Installation des USB-Treibers (Windows: [Download][3] / Mac: [Download][4])  
 (Möglicherweise sind die Treiber für Mac auch schon integriert. Dies konnte jedoch nicht getestet/verifiziert werden.)  
 
 ## Ersteinrichtung
-
+### Überschreiben der Micropython-Firmware
 Wenn noch nicht durchgeführt, laden Sie sich den kompletten Inhalt des Repositories als `.zip` herunter und speichern diesen auf Ihrem PC oder Raspberry Pi:  
 ![github_download_code][github_download_code]  
 Entpacken Sie das Verzeichnis und kopieren die entpackten Dateien auf den Raspberry Pi oder Ihrem PC.  
@@ -45,9 +52,57 @@ Sollten mehrere Firmware-Dateien vorhanden sein, wählen Sie anhand der Namensge
 Die restlichen Einstellungen können Sie so beibehalten. Mit einem Klick auf den `Install`-Button wird die Micropython-Firmware geflasht.  
 Erscheint die Meldung `Done!`, schließen Sie die beiden Fenster, um wieder zum Thonny-Hauptfenster zu gelangen.  
 
+### Übertragen der IoT4School Python-Skripte
+In der unteren, linken Ecke des Hauptfenster sollte nun ein "Micropython device" mit der Datei `boot.py` gelistet sein.  
+Sollte dies nicht der Fall sein, betätigen Sie noch einmal den roten Button ("Stop/Restart backend").
+
+Nun navigieren Sie im Files-Menü des Computers zum Github-Repository-Ordner `esp8266`, in dem sich die benötigten Python-Skripte befinden.  
+Markieren Sie, bis auf den Ordner `frozen`, alle Dateien (mittels gedrückter SHIFT-Taste) und öffnen Sie über einen Rechtsklick das Kontextmenü.  
+Hier wählen Sie den Punkt "Upload to /" aus:  
+<img src="https://user-images.githubusercontent.com/85675092/137603830-e511be61-5241-4924-9567-abf6933f0e0a.png" width="350"> 
+
+Bestätigen Sie noch das Überschreiben der Datei `boot.py`. Anschließend befinden sich die Dateien unter "Micropython device".
+
+### Optional: Anpassen der `device_config.json`
+
+In der `device_config.json` des Mikrocontrollers befinden sich alle, für das Gerät, nötigen Informationen, um sich mit einem  
+WLAN-Netzwerk zu verbinden und eine Verbindung zum MQTT-Server (In unserem Fall zum Raspberry Pi) herzustellen.
+
+Um diese zu öffnen, klicken Sie innerhalb des Files-Menü auf die `device_config.json` des "Micropython device".  
+Diese sollte sich daraufhin öffnen:  
+<img src="https://user-images.githubusercontent.com/85675092/137604504-ef699d2c-a8ac-4ed4-ad7a-154def29aa4d.png" width="350">  
+Achten Sie auf die eckigen Klammern um den Namen der Datei! Sollten diese fehlen, haben sie wohlmöglich die `device_config.json` auf dem Raspberry Pi geöffnet.  
+In dieser Datei lassen sich folgende Dinge konfigurieren:  
+* name (Hostname, mit dem sich das Gerät am MQTT-Server anmeldet. Außerdem Name des Zugriffspunkts bei fehlgeschlagener WLAN- bzw. MQTT-Verbindung.)
+* ap_mode_password (Passwort, mit dem man sich mit dem Gerät im Zugriffspunkt-Modus verbinden kann.)
+* wireless_config (Hier lassen sich die SSID und das Passwort des Netzwerks eintragen, mit dem sich der Mikrocontroller verbinden soll.)
+* mqtt_settings (Angabe des MQTT-Servers sowie des MQTT-Ports. Bei Verwendung des IoT4School-Images muss an dieser Stelle nichts angepasst werden.)  
+
+**Wichtig:** Der Name sollte einmalig vergeben werden, weil dieser ein Identifikator für das Zustellen von MQTT-Nachrichten ist.  
+Ansonsten kann es dazu kommen, dass zwei Geräte mit selbem Namen die selbe Nachricht erhalten.
+
+### Abschluss der Konfiguration
+Schließen Sie Thonny und betätigen Sie die Reset-Taste des Mikrocontrollers.  
+Alternativ können Sie den Mikrocontroller vom Raspberry Pi trennen und eine andere 5V Stromquelle verwenden, an der Sie das Gerät anschließen.  
+
+Der Mikrocontroller führt nun die übertragenen Skripte aus und versucht sich mit den, in der `device_config.json` hinterlegten Zugangsdaten, mit dem Netzwerk zu verbinden.  
+
+Ein Indikator für die erfolgreiche Verbindung ist die, auf dem Mikrocontroller integrierte, LED.  
+
+Bei Erfolg blinkt diese zunächst und leuchtet nach ein paar Sekunden durchgängig. Das Gerät hat sich erfolgreich mit dem WLAN-Netzwerk und dem MQTT-Server verbunden.  
+In diesem Fall ist die Einrichtung des Gerätes abgeschlossen.  
+
+Bei Misserfolg blinkt die LED, hört aber dann auf zu leuchten. Die Verbindung zum Netzwerk fehlgeschlagen und das Gerät wechselt nun in den Zugriffspunkt-Modus.  
+
+Nehmen Sie sich ein beliebiges, WLAN-fähiges Gerät (Zum Beispiel PC, Mobiltelefon, Tablet) und verbinden sich mit dem Zugriffspunkt.  
+Der Name des Zugriffspunkts entspricht `name` aus der `device_config.json` (Standard: wemos9999). 
+ 
 
 
+## Aktualisierung
 
+
+ 
 
 [1]: https://thonny.org/
 [2]: https://randomnerdtutorials.com/getting-started-thonny-micropython-python-ide-esp32-esp8266/
