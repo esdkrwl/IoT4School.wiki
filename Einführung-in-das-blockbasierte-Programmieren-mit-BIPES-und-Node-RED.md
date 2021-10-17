@@ -26,7 +26,7 @@ Verbinden Sie beide Mikrocontroller mit einer Stromquelle und überprüfen Sie, 
 Greifen Sie auf die IoT4School-Website zu und navigieren Sie zum Reiter BIPES.  
 Mit einem Klick auf den Button werden Sie auf die BIPES-Oberfläche weitergeleitet.  
 
-Auf der Arbeitsfläche befindet sich bereits ein Block, der IoT4School-Setup Block:  
+Auf der Arbeitsfläche befindet sich bereits ein Block - der IoT4School-Setup Block:  
 ![iot_setup_block][iot_setup_block]  
 
 Dieser Block ist beim Öffnen eines neuen Projektes standardmäßig vorhanden und kann auch nur einmal pro Projekt verwendet werden.    
