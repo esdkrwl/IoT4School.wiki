@@ -94,9 +94,31 @@ In diesem Fall ist die Einrichtung des Gerätes abgeschlossen.
 
 Bei Misserfolg blinkt die LED, hört aber dann auf zu leuchten. Die Verbindung zum Netzwerk fehlgeschlagen und das Gerät wechselt nun in den Zugriffspunkt-Modus.  
 
-Nehmen Sie sich ein beliebiges, WLAN-fähiges Gerät (Zum Beispiel PC, Mobiltelefon, Tablet) und verbinden sich mit dem Zugriffspunkt.  
-Der Name des Zugriffspunkts entspricht `name` aus der `device_config.json` (Standard: wemos9999). 
- 
+Nehmen Sie sich ein beliebiges, WLAN-fähiges Gerät (Zum Beispiel PC, Mobiltelefon, Tablet) und verbinden sich mit dem Zugriffspunkt:
+![wlan_connected][wlan_connected]  
+Der Name des Zugriffspunkts entspricht `name` aus der `device_config.json` (Standard: wemos9999).  
+Das Passwort entspricht `ap_mode_password` aus der `device_config.json` (Standard: 12345678).
+
+Sobald Sie verbunden sind, öffnen Sie ihren Browser und geben die IP-Adresse `192.168.4.1` in Ihre Adresszeile ein.  
+(Diese IP-Adresse bekommt jedes Gerät, welches sich in den Zugriffspunkt-Modus schaltet.)
+
+Es erscheint folgendes Fenster:  
+<img src="https://user-images.githubusercontent.com/85675092/137607793-bd8c3b5f-b2f1-4394-a983-9c40531865aa.png" width="600">
+
+Bekommen Sie die Meldung, dass der Standard Hostname wemos9999 erkannt wurde, ändern Sie diesen und Klicken, ohne Eingabe der Zugangsdaten, auf `Connect`.  
+Das Gerät sollte die Änderung des Hostnamens bestätigen und führt einen Neustart durch.  
+Anschließend wechselt das Gerät erneut in den Zugangspunkt-Modus, allerdings unter dem neu vergebenen Namen als Zugriffspunkt-Namen.  
+Verbinden Sie sich erneut mit dem Zugangspunkt, geben `192.168.4.1` in die Adresszeile Ihres Browsers ein und konfigurieren nun das Gerät nach Ihren Wünschen.  
+Wählen Sie das Netzwerk aus, mit dem auch der Raspberry Pi verbunden ist und hinterlegen diesen als MQTT-Server.  
+Dies kann sowohl über die IP-Adresse als auch über den Hostnamen des Raspberry Pis erfolgen.  
+
+Nach der Eingabe der Daten klicken Sie auf `Connect`. Sollte die Verbindung erfolgreich sein, erhalten Sie darüber eine Meldung im Browser:  
+![network_success][network_success]  
+Die LED auf dem Mikrocontroller sollte nun auch durchgängig angeschaltet sein.
+
+Bei Misserfolg werden Sie ebenfalls informiert und das Gerät zeigt Ihnen an, ob das Problem an der Verbindung zum WLAN-Netzwerk oder zum MQTT-Server lag.  
+Prüfen Sie in dem Fall, ob Sie alle Daten richtig eingegeben haben.  
+Stellen Sie sicher, dass der Raspberry Pi eingeschaltet ist und sich im selben Netzwerk befindet. 
 
 
 ## Aktualisierung
@@ -113,3 +135,5 @@ Der Name des Zugriffspunkts entspricht `name` aus der `device_config.json` (Stan
 [desktop_start_thonny]: https://user-images.githubusercontent.com/85675092/137418583-445b8128-b197-4359-b043-19ce7b5f8aca.png
 [thonny_intepreter]: https://user-images.githubusercontent.com/85675092/137419674-98922f8f-3b26-4734-81aa-086c8814054d.png
 [thonny_firmware_flash]: https://user-images.githubusercontent.com/85675092/137420510-7b37fd0f-5d39-4482-8758-98fbf33df77e.png
+[wlan_connected]: https://user-images.githubusercontent.com/85675092/137607772-42519dc9-2cf1-4b52-97d0-077603e16d2c.png
+[network_success]: https://user-images.githubusercontent.com/85675092/137607829-03ee1555-8f7f-4e39-b939-fb5d5a3c7137.png
