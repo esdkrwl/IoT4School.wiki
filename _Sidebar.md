@@ -9,8 +9,8 @@
     - [Vorkonfigurierte Zugangsdaten](https://github.com/esdkrwl/IoT4School/wiki/Zugangsdaten)
     - [Hilfstabelle PIN- und I2C-Belegung der Wemos Shields](https://github.com/esdkrwl/IoT4School/wiki/Hilfstabelle-PIN-Belegung-und-I2C-Adressen)
     - Anleitungen:
-        - [Raspberry Einrichtung ohne Image [Für erfahrene Anwendende]](https://github.com/esdkrwl/IoT4School/wiki/Raspberry-Pi-Einrichtung-ohne-Image)
         - [Raspberry Einrichtung mit Image [Für Einsteigende]](https://github.com/esdkrwl/IoT4School/wiki/Raspberry-Pi-Einrichtung-mit-Image)
+        - [Raspberry Einrichtung ohne Image [Für erfahrene Anwendende]](https://github.com/esdkrwl/IoT4School/wiki/Raspberry-Pi-Einrichtung-ohne-Image)
         - [Wemos D1 Mini Ersteinrichtung und Konfiguration](https://github.com/esdkrwl/IoT4School/wiki/Wemos-D1-mini-(ESP8266)-Einrichtung)
         - [Einführung in das blockbasierte Programmieren mit BIPES und Node-RED](https://github.com/esdkrwl/IoT4School/wiki/Einf%C3%BChrung-in-das-blockbasierte-Programmieren-mit-BIPES-und-Node-RED)
         - [Aktualisierung der IoT4School 2.0 Komponenten](https://github.com/esdkrwl/IoT4School/wiki/Aktualisierung-IoT4School-Komponenten)
