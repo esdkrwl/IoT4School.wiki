@@ -96,7 +96,7 @@ von dem Sie die Webseite aufrufen, im selben (WLAN-)Netz befinden.
 [1]: https://github.com/esdkrwl/IoT4School/wiki/Raspberry-Pi-Image
 [2]: https://www.balena.io/etcher/
 [3]: https://www.wlansignalverstaerken.de/router-ip
-[4]: https://github.com/esdkrwl/IoT4School/wiki/Raspberry-Pi-Einrichtung-mit-Image/zugriff-auf-die-webseite
+[4]: https://github.com/esdkrwl/IoT4School/wiki/Raspberry-Pi-Einrichtung-mit-Image#zugriff-auf-die-webseite
 [5]: https://github.com/esdkrwl/IoT4School/wiki/Wemos-D1-mini-(ESP8266)-Einrichtung
 
 [flash_from_file]: https://user-images.githubusercontent.com/85675092/137235896-12bbbf9f-9066-4f12-ac80-ea911f1638f6.png
