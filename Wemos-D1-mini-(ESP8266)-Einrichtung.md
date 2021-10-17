@@ -15,8 +15,8 @@ Auch müssen keine USB-Treiber installiert werden, da diese schon im Betriebssys
 Die Anleitung bezieht beschreibt daher die Erstkonfiguration und die Aktualisierung mithilfe des Raspberry Pis.  
 Für Windows- und Mac-Systeme sollte die Anleitung analog durchzuführen sein, jedoch sind hier folgende, zusätzliche Schritte auszuführen:  
 * Installation von Thonny ([LINK][1]), falls nicht installiert (Für weitere Informationen zur Installation siehe [hier][2])
-* Installation des USB-Treibers (Windows: [Download][3] / Mac: [Download][4])  
-(Möglicherweise sind die Treiber für Mac auch schon integriert. Dies konnte jedoch nicht getestet/verifiziert werden.)  
+* Installation des USB-Treibers (Windows: [Download][3])  
+(Für Mac nur nötig, falls die Betriebssystem Version älter als 10.14 Mojave. Siehe [hier][3].)  
 
 ## Ersteinrichtung
 ### Überschreiben der Micropython-Firmware
@@ -144,8 +144,7 @@ Die Module können Sie in diesem Fall erst nutzen, sobald sie ein Update auf ein
 
 [1]: https://thonny.org/
 [2]: https://randomnerdtutorials.com/getting-started-thonny-micropython-python-ide-esp32-esp8266/
-[3]: http://www.wch-ic.com/downloads/CH341SER_ZIP.html
-[4]: http://www.wch-ic.com/downloads/CH341SER_MAC_ZIP.html
+[3]: https://www.wemos.cc/en/latest/ch340_driver.html
 [5]: https://github.com/esdkrwl/IoT4School/wiki/Raspberry-Pi-Einrichtung-mit-Image#zugriff-auf-die-webseite
 [6]: https://github.com/esdkrwl/IoT4School/wiki/Wemos-D1-mini-%28ESP8266%29-Einrichtung/_edit#%C3%9Cberschreiben-der-micropython-firmware
 [7]: https://github.com/esdkrwl/IoT4School/wiki/Wemos-D1-mini-%28ESP8266%29-Einrichtung/_edit#%C3%9Cbertragen-der-iot4school-python-skripte
