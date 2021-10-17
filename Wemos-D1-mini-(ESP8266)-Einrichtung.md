@@ -94,7 +94,7 @@ In diesem Fall ist die Einrichtung des Gerätes abgeschlossen.
 
 Bei Misserfolg blinkt die LED, hört aber dann auf zu leuchten. Die Verbindung zum Netzwerk fehlgeschlagen und das Gerät wechselt nun in den Zugriffspunkt-Modus.  
 
-Nehmen Sie sich ein beliebiges, WLAN-fähiges Gerät (Zum Beispiel PC, Mobiltelefon, Tablet) und verbinden sich mit dem Zugriffspunkt:
+Nehmen Sie sich ein beliebiges, WLAN-fähiges Gerät (Zum Beispiel PC, Mobiltelefon, Tablet) und verbinden sich mit dem Zugriffspunkt:  
 ![wlan_connected][wlan_connected]  
 Der Name des Zugriffspunkts entspricht `name` aus der `device_config.json` (Standard: wemos9999).  
 Das Passwort entspricht `ap_mode_password` aus der `device_config.json` (Standard: 12345678).
