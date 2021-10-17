@@ -12,5 +12,6 @@
         - [Raspberry Einrichtung ohne Image [Für erfahrene Anwendende]](https://github.com/esdkrwl/IoT4School/wiki/Raspberry-Pi-Einrichtung-ohne-Image)
         - [Raspberry Einrichtung mit Image [Für Einsteigende]](https://github.com/esdkrwl/IoT4School/wiki/Raspberry-Pi-Einrichtung-mit-Image)
         - [Wemos D1 Mini Ersteinrichtung und Konfiguration](https://github.com/esdkrwl/IoT4School/wiki/Wemos-D1-mini-(ESP8266)-Einrichtung)
+        - [Einführung in das blockbasierte Programmieren mit BIPES und Node-RED](https://github.com/esdkrwl/IoT4School/wiki/Einf%C3%BChrung-in-das-blockbasierte-Programmieren-mit-BIPES-und-Node-RED)
         - [Aktualisierung der IoT4School 2.0 Komponenten](https://github.com/esdkrwl/IoT4School/wiki/Aktualisierung-IoT4School-Komponenten)
         - [Blöcke für IoT4School entwickeln und einbinden](https://github.com/esdkrwl/IoT4School/wiki/Erstelle-IoT4School-2%2E0-Bl%C3%B6cke)
