@@ -73,11 +73,11 @@ Diese sollte sich daraufhin öffnen:
 <img src="https://user-images.githubusercontent.com/85675092/137604504-ef699d2c-a8ac-4ed4-ad7a-154def29aa4d.png" width="350">  
 Achten Sie auf die eckigen Klammern um den Namen der Datei! Sollten diese fehlen, haben sie wohlmöglich die `device_config.json` auf dem Raspberry Pi geöffnet.  
 In dieser Datei lassen sich folgende Dinge konfigurieren:  
-* name (Hostname, mit dem sich das Gerät am MQTT-Server anmeldet. Außerdem Name des Zugriffspunkts bei fehlgeschlagener WLAN- bzw. MQTT-Verbindung.)
-* ap_mode_password (Passwort, mit dem man sich mit dem Gerät im Zugriffspunkt-Modus verbinden kann.)
-* webrepl_password (Passwort für den kabellosen Zugriff auf den Mikrocontroller, sobald sich dieser am MQTT-Server angemeldet hat)
-* wireless_config (Hier lassen sich die SSID und das Passwort des Netzwerks eintragen, mit dem sich der Mikrocontroller verbinden soll.)
-* mqtt_settings (Angabe des MQTT-Servers sowie des MQTT-Ports. Bei Verwendung des IoT4School-Images muss an dieser Stelle nichts angepasst werden.)  
+* `name` (Hostname, mit dem sich das Gerät am MQTT-Server anmeldet. Außerdem Name des Zugriffspunkts bei fehlgeschlagener WLAN- bzw. MQTT-Verbindung.)
+* `ap_mode_password` (Passwort, mit dem man sich mit dem Gerät im Zugriffspunkt-Modus verbinden kann.)
+* `webrepl_password` (Passwort für den kabellosen Zugriff auf den Mikrocontroller, sobald sich dieser am MQTT-Server angemeldet hat)
+* `wireless_config` (Hier lassen sich die SSID und das Passwort des Netzwerks eintragen, mit dem sich der Mikrocontroller verbinden soll.)
+* `mqtt_settings` (Angabe des MQTT-Servers sowie des MQTT-Ports. Bei Verwendung des IoT4School-Images muss an dieser Stelle nichts angepasst werden.)  
 
 **Wichtig:** Der Name sollte einmalig vergeben werden, weil dieser ein Identifikator für das Zustellen von MQTT-Nachrichten ist.  
 Ansonsten kann es dazu kommen, dass zwei Geräte mit selbem Namen die selbe Nachricht erhalten.
