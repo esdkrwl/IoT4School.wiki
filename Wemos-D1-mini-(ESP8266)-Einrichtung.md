@@ -118,18 +118,35 @@ Die LED auf dem Mikrocontroller sollte nun auch durchgängig angeschaltet sein.
 
 Bei Misserfolg werden Sie ebenfalls informiert und das Gerät zeigt Ihnen an, ob das Problem an der Verbindung zum WLAN-Netzwerk oder zum MQTT-Server lag.  
 Prüfen Sie in dem Fall, ob Sie alle Daten richtig eingegeben haben.  
-Stellen Sie sicher, dass der Raspberry Pi eingeschaltet ist und sich im selben Netzwerk befindet. 
+Stellen Sie sicher, dass der Raspberry Pi eingeschaltet ist und sich im selben Netzwerk befindet.
 
+Zum Abschluss können Sie nun noch einmal über die Datenbank der IoT4School-Website prüfen, ob das Gerät als "Verbunden" gelistet ist.  
+Hier können Sie noch einmal nachlesen, wie Sie auf die IoT4School-Webseite zugreifen: [Zugriff IoT4School Webseite][5].  
+
+Wechseln Sie zum Reiter `Datenbank` und prüfen Sie, ob das eben konfigurierte Gerät in der Liste auftaucht:
+<img src="https://user-images.githubusercontent.com/85675092/137608510-bce6240c-d7ca-4aa7-8d9e-dada65bdef13.png" width="700">  
+
+Sollte das Gerät verbunden sein, kann man dieses über den Button `Blink!` kurz zum Blinken bringen.  
+Dies kann der Identifikation der Geräte dienen, insbesondere, wenn versehentlich zwei Geräte mit dem selben Hostnamen konfiguriert wurden.  
 
 ## Aktualisierung
 
+Die Aktualisierung des Gerätes geschieht analog zur Ersteinrichtung.  
+Laden Sie sich die aktuellste Version des Repositories herunter und führen folgende Schritte aus:    
+* [Aktualisierung der Micropython-Firmware][6]  
+* [Aktualisierung der Wemos D1 mini Python-Skripte][7]
 
- 
+Nicht bei jedem Update der Python-Skripte ist auch ein Update der Firmware erforderlich.  
+Ein Update der Firmware ist nur erforderlich, wenn neue Module entwickelt wurden, dessen Bibliotheken in die Micropython-Firmware integriert wurden.  
+Die Module können Sie in diesem Fall erst nutzen, sobald sie ein Update auf eine neue Firmware-Version durchgeführt haben.  
 
 [1]: https://thonny.org/
 [2]: https://randomnerdtutorials.com/getting-started-thonny-micropython-python-ide-esp32-esp8266/
 [3]: http://www.wch-ic.com/downloads/CH341SER_ZIP.html
 [4]: http://www.wch-ic.com/downloads/CH341SER_MAC_ZIP.html
+[5]: https://github.com/esdkrwl/IoT4School/wiki/Raspberry-Pi-Einrichtung-mit-Image#zugriff-auf-die-webseite
+[6]: https://github.com/esdkrwl/IoT4School/wiki/Wemos-D1-mini-%28ESP8266%29-Einrichtung/_edit#%C3%9Cberschreiben-der-micropython-firmware
+[7]: https://github.com/esdkrwl/IoT4School/wiki/Wemos-D1-mini-%28ESP8266%29-Einrichtung/_edit#%C3%9Cbertragen-der-iot4school-python-skripte
 
 [github_download_code]: https://user-images.githubusercontent.com/85675092/137404164-1e123286-07f9-4582-a4c5-8fbf2a61708d.png
 [desktop_start_thonny]: https://user-images.githubusercontent.com/85675092/137418583-445b8128-b197-4359-b043-19ce7b5f8aca.png
