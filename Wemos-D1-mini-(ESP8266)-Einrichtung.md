@@ -73,7 +73,7 @@ Diese sollte sich daraufhin öffnen:
 <img src="https://user-images.githubusercontent.com/85675092/137604504-ef699d2c-a8ac-4ed4-ad7a-154def29aa4d.png" width="350">  
 Achten Sie auf die eckigen Klammern um den Namen der Datei! Sollten diese fehlen, haben sie wohlmöglich die `device_config.json` auf dem Raspberry Pi geöffnet.  
 In dieser Datei lassen sich folgende Dinge konfigurieren:  
-* `name` (Hostname, mit dem sich das Gerät am MQTT-Server anmeldet. Außerdem Name des Zugriffspunkts bei fehlgeschlagener WLAN- bzw. MQTT-Verbindung.)
+* `name` (Geräte-ID, mit dem sich das Gerät am MQTT-Server anmeldet. Außerdem Name des Zugriffspunkts bei fehlgeschlagener WLAN- bzw. MQTT-Verbindung.)
 * `ap_mode_password` (Passwort, mit dem man sich mit dem Gerät im Zugriffspunkt-Modus verbinden kann.)
 * `webrepl_password` (Passwort für den kabellosen Zugriff auf den Mikrocontroller, sobald sich dieser am MQTT-Server angemeldet hat)
 * `wireless_config` (Hier lassen sich die SSID und das Passwort des Netzwerks eintragen, mit dem sich der Mikrocontroller verbinden soll.)
@@ -106,8 +106,8 @@ Sobald Sie verbunden sind, öffnen Sie ihren Browser und geben die IP-Adresse `1
 Es erscheint folgendes Fenster:  
 <img src="https://user-images.githubusercontent.com/85675092/137607793-bd8c3b5f-b2f1-4394-a983-9c40531865aa.png" width="600">
 
-Bekommen Sie die Meldung, dass der Standard Hostname wemos9999 erkannt wurde, ändern Sie diesen und Klicken, ohne Eingabe der Zugangsdaten, auf `Connect`.  
-Das Gerät sollte die Änderung des Hostnamens bestätigen und führt einen Neustart durch.  
+Bekommen Sie die Meldung, dass die Standard-Geräte-ID wemos9999 erkannt wurde, ändern Sie diesen und Klicken, ohne Eingabe der Zugangsdaten, auf `Connect`.  
+Das Gerät sollte die Änderung der Geräte-ID bestätigen und führt einen Neustart durch.  
 Anschließend wechselt das Gerät erneut in den Zugangspunkt-Modus, allerdings unter dem neu vergebenen Namen als Zugriffspunkt-Namen.  
 Verbinden Sie sich erneut mit dem Zugangspunkt, geben `192.168.4.1` in die Adresszeile Ihres Browsers ein und konfigurieren nun das Gerät nach Ihren Wünschen.  
 Wählen Sie das Netzwerk aus, mit dem auch der Raspberry Pi verbunden ist und hinterlegen diesen als MQTT-Server.  
@@ -128,7 +128,7 @@ Wechseln Sie zum Reiter `Datenbank` und prüfen Sie, ob das eben konfigurierte G
 <img src="https://user-images.githubusercontent.com/85675092/137608510-bce6240c-d7ca-4aa7-8d9e-dada65bdef13.png" width="700">  
 
 Sollte das Gerät verbunden sein, kann man dieses über den Button `Blink!` kurz zum Blinken bringen.  
-Dies kann der Identifikation der Geräte dienen, insbesondere, wenn versehentlich zwei Geräte mit dem selben Hostnamen konfiguriert wurden.
+Dies kann der Identifikation der Geräte dienen, insbesondere, wenn versehentlich zwei Geräte mit der selben Geräte-ID konfiguriert wurden.
 
 Da Sie erfolgreich Ihren ersten Mikrocontroller in die IoT4School-Umgebung integriert haben, können Sie nun mit dem blockbasierten Programmieren von IoT-Projekten beginnen: [Einführung in das blockbasierte Programmieren mit BIPES und Node-RED](LINK)
 
