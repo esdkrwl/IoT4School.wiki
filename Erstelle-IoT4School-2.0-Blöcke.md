@@ -9,12 +9,15 @@ IoT4School 2.0 verwendet [BIPES][2] - eine blockbasierte, integrierte Plattform 
 BIPES selbst stellt eine Dokumentation zum Erstellen neuer Blöcke zur Verfügung, die [hier][3] abgerufen werden kann.
 
 Diese Anleitung ist daher als Ergänzung zu verstehen, die auf die Besonderheiten bei der Implementierung   
-neuer Sensoren / Aktoren für IoT4School 2.0 abzielt.  
+neuer Sensoren/Aktoren für IoT4School 2.0 abzielt.  
 
 Der Prozess der Blockerstellung und Implementierung geschieht in drei Schritten:
 * **Blockdefinition**: Hier wird das Aussehen (Farbe, Form, Ein- und Ausgänge) der Blöcke definiert
 * **Implementierung der Blocklogik**: Definieren des Codes, der bei der Benutzung des Blocks generiert werden soll
 * **Blockeinbindung**: Hinzufügen der erstellten Blöcke zur BIPES-Toolbox 
+
+Wurden nicht nur Blöcke für bestehende Module (Sensoren / Aktoren) entwickelt, sondern neue Sensoren / Aktoren mithilfe der Datei `module_Blueprint.py` aus dem Repository erstellt, ist noch folgender Schritt notwendig: 
+* **Anpassung der Datei `cb_handler.py`**
 
 Zur Veranschaulichung erfolgt dieser Prozess anhand eines Beispiels, der Implementierung eines **Motor-Aktors**.
 
@@ -272,6 +275,18 @@ Anhand des Initialisierungsblocks `iot_motor_init` wird die zusätzliche Einbind
 So sieht es für die Anwendenden aus:  
 ![shadow_block][shadow_block]
 
+## Anpassung der Datei `cb_handler.py`  
+
+Wurden Blöcke für neue Module (Sensoren/Aktoren) entwickelt, jedoch keine Anpassungen an der Datei `cb_handler.py` vorgenommen, erscheint, beim Empfang einer Nachricht für das Modul, folgende Nachricht:  
+![no_cb_handling][no_cb_handling]  
+
+Öffnen Sie die Datei `cb_handler.py` aus dem heruntergeladenen Repository und editieren Sie die Funkion `module_callback`, indem Sie eine Abfrage nach dem vorliegenden Muster ergänzen:  
+<img src="https://user-images.githubusercontent.com/85675092/137611055-a623d3af-9a79-48a7-a5e4-0cc1e066f34b.png" width="700">  
+
+Transferieren Sie die aktualisierte Datei auf Ihren Wemos D1 mini Mikrocontroller.  
+Um weitere Informationen zur Aktualisierung Ihres Wemos D1 mini zu erhalten, schauen Sie hier: [Wemos D1 Mini Ersteinrichtung und Konfiguration][8].  
+
+
 [1]: https://github.com/esdkrwl/IoT4School/wiki/Raspberry-Pi-Image
 [2]: https://github.com/BIPES/BIPES
 [3]: http://bipes.net.br/docs/get-started/create-block.html
@@ -279,11 +294,8 @@ So sieht es für die Anwendenden aus:
 [5]: https://blockly-demo.appspot.com/static/demos/blockfactory/index.html
 [6]: https://developers.google.com/blockly/guides/create-custom-blocks/define-blocks
 [7]: https://developers.google.com/blockly/guides/create-custom-blocks/operator-precedence
-<!--
-[6]: Blockly Libraries
-[7]: 
-[8]: Test.md
--->
+[8]: https://github.com/esdkrwl/IoT4School/wiki/Wemos-D1-mini-(ESP8266)-Einrichtung
+
 [import_button]: https://user-images.githubusercontent.com/85675092/136712948-586b75e7-d40a-4274-9135-03f02fb47405.png
 [motor_set_enabled_block]: https://user-images.githubusercontent.com/85675092/136714660-a6b324d2-59d4-406a-8726-886e4786ba56.png
 [motor_set_enabled_preview]: https://user-images.githubusercontent.com/85675092/136714431-74681278-fdc8-4a5d-9553-53a254217ddb.png
@@ -301,3 +313,4 @@ So sieht es für die Anwendenden aus:
 [validator_block]: https://user-images.githubusercontent.com/85675092/136864245-7a56698d-565e-42c3-94c5-1a801d098ff2.png
 [toolbox_block]: https://user-images.githubusercontent.com/85675092/136858579-7fdddea5-9eff-4da3-93b8-360662c7b920.png
 [shadow_block]: https://user-images.githubusercontent.com/85675092/136860471-a235b418-304a-4928-bda7-a7df6d05eeb6.png
+[no_cb_handling]: https://user-images.githubusercontent.com/85675092/137610950-4372f7d9-6586-408b-84dc-726d620ab40f.png
