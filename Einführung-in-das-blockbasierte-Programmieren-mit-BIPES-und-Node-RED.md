@@ -3,6 +3,7 @@ Diese Anleitung zeigt Ihnen, wie Sie praktisch mit der IoT4School-Umgebung arbei
 Die Abschnitte sind unterteilt in:
 * Blockbasierte Initialisierung der Module (BIPES)
 * Blockbasierte Einrichtung der Kommunikation zwischen den Modulen (Node-RED)
+* Realisierung weiterer IoT4School-Projekte mithilfe von BIPES und Node-RED
 
 Folgende Anleitungen sollten abgeschlossen sein und werden für diese Anleitung vorausgesetzt:  
 * [Raspberry Einrichtung mit Image [Für Einsteigende]][1] **ODER** [Raspberry Einrichtung ohne Image [Für erfahrene Anwendende]][2]  
@@ -36,7 +37,7 @@ Auf der Arbeitsfläche befindet sich bereits ein Block - der IoT4School-Setup Bl
 
 Dieser Block ist beim Öffnen eines neuen Projektes standardmäßig vorhanden und kann auch nur einmal pro Projekt verwendet werden.    
 In diesen fügen Sie die anderen Blöcke des IoT4School-Projektes ein.  
-Die Aufgabe des Blocks ist es, die MQTT-Kommunikation mit dem MQTT-Broker zu automatisieren, sodass sich der Anwendende nicht darum kümmern muss.  
+Die Aufgabe des Blocks ist es, die MQTT-Kommunikation mit dem MQTT-Broker zu automatisieren, sodass sich der Anwendende nicht darum kümmern muss. 
 
 Wählen Sie aus dem linken Teil der Benutzeroberfläche `IoT4School` aus und navigieren Sie zum Menüpunkt `Smart_Button`.
 Zur Auswahl stehen diverse Blöcke für das 1-Button Shield:  
@@ -84,7 +85,7 @@ Verändern Sie den Titel des Projekts zu `main.py` und klicken Sie im Anschluss 
 
 Links im File-Manager erhalten Sie eine Bestätigung, dass die Datei auf den Mikrocontroller übertragen wurde und gleichzeitig werden die Daten angezeigt, die sich aktuell auf dem Gerät befinden:  
 <img src="https://user-images.githubusercontent.com/85675092/137648056-f5bf600f-ca6a-454f-be28-793e628425c5.png" width="200">  
-Über das "Aktualisieren-Symbol" können Sie sich auch die Dateien auf dem Gerät anzeigen lassen, ohne vorher etwas übertragen zu müssen.  
+Über das Aktualisieren-Symbol können Sie sich auch die Dateien auf dem Gerät anzeigen lassen, ohne vorher etwas übertragen zu müssen.  
 
 Außerdem können Sie über den File-Manager direkte Änderungen an den Dateien vornehmen, die sich auf dem Gerät befinden.  
 Wählen Sie hierfür die Datei aus, die sie bearbeiten wollen, nehmen sie Änderungen im Bearbeitungsfenster vor und bestätigen diese mit Klick auf den `Save`-Button.  
@@ -131,7 +132,7 @@ Im linken Teil der Node-RED Benutzeroberfläche stehen Ihnen im Bereich IoT4Scho
 Ziehen Sie den `Sensor`-Knoten in den Arbeitsbereich und konfigurieren diesen mittels Doppelklick auf den Knoten:  
 <img src="https://user-images.githubusercontent.com/85675092/137811987-80a89663-943f-4d8d-a53b-8ce1e3f164c3.png" width="600">  
 
-Sollten die Werte in der Klappliste nicht verfügbar sein, können Sie neue Werte über das Stift-Symbol () hinzufügen.
+Sollten die Werte in der Klappliste nicht verfügbar sein, können Sie neue Werte über das Stift-Symbol (![node_red_edit][node_red_edit]) hinzufügen.
 
 * `Server`: Eingabe der Raspberry Pi IP-Adresse oder des Hostnamens
 * `Geräte ID`: Enstpricht dem Namen des Mikrocontrollers (unter anderem aus der Datenbank ablesbar)  
@@ -143,11 +144,42 @@ Sollten die Werte in der Klappliste nicht verfügbar sein, können Sie neue Wert
   * Für weitere Informationen zu MQTT QoS schauen Sie [hier][8]
 * `Name`: Name zur Identifizierung innerhalb von Node-RED (Kann frei gewählt werden)  
 
+Ziehen Sie den `Aktor`-Knoten in den Arbeitsbereich und konfigurieren diesen ebenfalls:    
+<img src="https://user-images.githubusercontent.com/85675092/137814442-ac262f9c-24d1-42c7-b280-876a8619165a.png" width="600">  
 
+Fügen Sie den, für den Smart_Button speziell entwickelten, Klick-Dekodierer hinzu.  
+Dieser leitet, je nach getätigtem Klick (Einfacher Klick, Doppelklick, ...), die Nachricht an den dafür vorgesehenen Ausgang weiter.
 
+An diesen können Sie nun Knoten hängen, mit dem die RGB_LED gesteuert werden kann.    
 
+In diesem Beispiel wurde der erste Ausgang (Einfacher Klick) mit dem Eingang eines RGB-Knotens verbunden sowie der Eingang eines Helligkeits-Knotens mit dem zweiten Ausgang (Doppeklick) des Klick-Dekodierers:  
+<img src="https://user-images.githubusercontent.com/85675092/137816548-63528617-ac3c-4531-8d67-9c4e8314242d.png" width="300">  
 
+Diese Knoten können Sie auch über einen Doppelklick konfigurieren.
 
+Abschließend verbinden Sie noch den eingerichteten Sensor-Knoten und den Aktor-Knoten, wie auf folgendem Bild zu sehen:  
+<img src="https://user-images.githubusercontent.com/85675092/137817434-c1860194-eee1-48f6-9775-0d3dc7d84b6e.png" width="600">
+
+Bestätigen Sie die vorgenommenen Änderungen durch Klick auf den `Übernahme (deploy)`-Button in der oberen, rechten Ecke der Benutzeroberfläche:  
+![node_red_deploy][node_red_deploy]
+
+Das Ergebnis dieser Implementierung sollte nun wie folgt aussehen:
+* Bei einem einfachen Klick auf das Smart_Button-Modul sollte die RGB_LED mit einer Helligkeit von 100% leuchten
+  * Wurde kein Farbwert definiert, leuchtet die LED nach Moduldefinition standardmäßig mit folgendem RGB-Wert: (0,177,193)
+* Bei einem Doppelklick wird der vordefinierte Farbwert in diesem Fall durch den RGB-Wert (255,0,0) ersetzt, was der Farbe rot entspricht.
+ 
+## Realisierung weiterer IoT4School-Projekte mithilfe von BIPES und Node-RED
+
+Das, in den beiden vorherigen Abschnitten, definierte Beispiel soll exemplarisch das Arbeiten mit IoT4School veranschaulichen.  
+Sowohl Node-RED und BIPES verfügen über weitere Blöcke beziehungsweise Knoten, die genutzt werden können, um noch eine Vielzahl weiterer IoT-Projekte zu realisieren, jedoch kann aufgrund des Zeitaufwandes nicht für jeden Block bzw. Knoten ein Anwendungsszenario zur Verfügung gestellt werden.  
+
+Um jedoch eine Hilfestellung bei der Implementierung der weiteren Blöcke zu erhalten, stehen Ihnen sowohl in BIPES als auch Node-RED Kurzinfos zur Verfügung, die Ihnen bei der Implementation helfen sollen.
+
+**BIPES**:  
+Fahren Sie mit der Maus über den gewünschten Block, um sich für diesen eine Kurzinfo anzeigen zu lassen:  
+![bipes_tooltip][bipes_tooltip]  
+
+**Node-RED**
 
   
 
@@ -163,6 +195,7 @@ Sollten die Werte in der Klappliste nicht verfügbar sein, können Sie neue Wert
 
 
 [iot_setup_block]: https://user-images.githubusercontent.com/85675092/137645681-0a5df423-326a-4771-a5be-208a8b1b495b.png 
+[bipes_tooltip]: https://user-images.githubusercontent.com/85675092/137818317-cb22d59c-4e01-420c-993d-de88b693c7c2.png
 [wlan_symbol]: https://user-images.githubusercontent.com/85675092/137646918-94db59cd-510c-46d7-b151-d09dba4bcf9a.png
 [bipes_network]: https://user-images.githubusercontent.com/85675092/137647009-c6349c10-a898-4336-8703-905e51443bd7.png
 [webrepl_fail]: https://user-images.githubusercontent.com/85675092/137647486-3b828d55-7f66-429b-a081-a3a7447d5c54.png
@@ -173,3 +206,5 @@ Sollten die Werte in der Klappliste nicht verfügbar sein, können Sie neue Wert
 [download_button]: https://user-images.githubusercontent.com/85675092/137803337-75a02c09-5e24-4766-89d7-200c63726b04.png
 [trash_button]: https://user-images.githubusercontent.com/85675092/137803720-1c80c5af-06ae-4b1c-99a3-e7ba308f7103.png
 [node_red_iot4school]: https://user-images.githubusercontent.com/85675092/137811222-000f0a43-f4be-4248-9d0a-3fd65fb8c47e.png
+[node_red_edit]: https://user-images.githubusercontent.com/85675092/137814148-debe1571-74fa-43dc-87ac-3d8c44ebba53.png
+[node_red_deploy]: https://user-images.githubusercontent.com/85675092/137817827-e59e31ad-6dcc-437e-943d-3945b0cdcc48.png
