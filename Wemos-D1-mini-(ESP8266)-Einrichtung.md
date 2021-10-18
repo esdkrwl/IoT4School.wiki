@@ -128,7 +128,11 @@ Wechseln Sie zum Reiter `Datenbank` und prüfen Sie, ob das eben konfigurierte G
 <img src="https://user-images.githubusercontent.com/85675092/137608510-bce6240c-d7ca-4aa7-8d9e-dada65bdef13.png" width="700">  
 
 Sollte das Gerät verbunden sein, kann man dieses über den Button `Blink!` kurz zum Blinken bringen.  
-Dies kann der Identifikation der Geräte dienen, insbesondere, wenn versehentlich zwei Geräte mit der selben Geräte-ID konfiguriert wurden.
+Dies kann der Identifikation der Geräte dienen, insbesondere, wenn versehentlich zwei Geräte mit der selben Geräte-ID konfiguriert wurden.  
+
+**Tipp:** Um die Geräte auch voneinander unterscheiden zu können, wenn diese nicht in Betrieb sind, empfiehlt es sich die Geräte-ID auf dem Mikrocontroller anzubringen:  
+<img src="https://user-images.githubusercontent.com/85675092/137809292-aa9de9ec-03ee-4bd8-986f-85213c2c376d.png" width="200">  
+Hiermit kann auch einer doppelten Vergabe der Geräte-ID entgegengewirkt werden.  
 
 Da Sie erfolgreich Ihren ersten Mikrocontroller in die IoT4School-Umgebung integriert haben, können Sie nun mit dem blockbasierten Programmieren von IoT-Projekten beginnen: [Einführung in das blockbasierte Programmieren mit BIPES und Node-RED](LINK)
 
