@@ -28,7 +28,7 @@ BILD
 
 Verbinden Sie beide Mikrocontroller mit einer Stromquelle und überprüfen Sie, ob Sie diese in der IoT4School-Datenbank mit dem Verbindungsstatus "Verbunden" sehen können. (Dieser Prüfvorgang bereits hier erläutert: [Wemos D1 mini - Abschluss der Konfiguration][6])
 
-Greifen Sie auf die IoT4School-Website zu und navigieren Sie zum Reiter BIPES.  
+Greifen Sie auf die IoT4School-Webseite zu und navigieren Sie zum Reiter BIPES.  
 Mit einem Klick auf den Button werden Sie auf die BIPES-Oberfläche weitergeleitet.  
 
 Auf der Arbeitsfläche befindet sich bereits ein Block - der IoT4School-Setup Block:  
@@ -120,7 +120,15 @@ Hiermit ist die blockbasierte Initialisierung innerhalb von BIPES abgeschlossen.
 
 ## Blockbasierte Einrichtung der Kommunikation zwischen den Modulen (Node-RED)
 
+Greifen Sie erneut auf die IoT4School-Webseite zu und navigieren Sie zum Reiter `Node-RED`.  
 
+Hier stehen Ihnen fünf verschiedene Node-RED Instanzen zur Verfügung. Wählen Sie eine beliebige hiervon aus.  
+Sollten Sie die Zugangsdaten nicht verändert haben, entnehmen Sie diese der folgenden Wiki-Seite: [Vorkonfigurierte Zugangsdaten][7]  
+
+Im linken Teil der Node-RED Benutzeroberfläche stehen Ihnen im Bereich IoT4School diverse Node-RED Knoten zur Verfügung:   
+![node_red_iot4school][node_red_iot4school]   
+
+Zieh
 
 
 
@@ -136,6 +144,8 @@ Hiermit ist die blockbasierte Initialisierung innerhalb von BIPES abgeschlossen.
 [4]: https://www.youtube.com/watch?v=cKSXJdvsMCI
 [5]: https://github.com/esdkrwl/IoT4School/wiki/Hilfstabelle-PIN-Belegung-und-I2C-Adressen
 [6]: https://github.com/esdkrwl/IoT4School/wiki/Wemos-D1-mini-(ESP8266)-Einrichtung#abschluss-der-konfiguration
+[7]: https://github.com/esdkrwl/IoT4School/wiki/Zugangsdaten
+
 
 [iot_setup_block]: https://user-images.githubusercontent.com/85675092/137645681-0a5df423-326a-4771-a5be-208a8b1b495b.png 
 [wlan_symbol]: https://user-images.githubusercontent.com/85675092/137646918-94db59cd-510c-46d7-b151-d09dba4bcf9a.png
@@ -147,3 +157,4 @@ Hiermit ist die blockbasierte Initialisierung innerhalb von BIPES abgeschlossen.
 [upload_button]: https://user-images.githubusercontent.com/85675092/137803135-7d62d195-42a5-4cb6-8633-15b26461b0d5.png
 [download_button]: https://user-images.githubusercontent.com/85675092/137803337-75a02c09-5e24-4766-89d7-200c63726b04.png
 [trash_button]: https://user-images.githubusercontent.com/85675092/137803720-1c80c5af-06ae-4b1c-99a3-e7ba308f7103.png
+[node_red_iot4school]: https://user-images.githubusercontent.com/85675092/137811222-000f0a43-f4be-4248-9d0a-3fd65fb8c47e.png
