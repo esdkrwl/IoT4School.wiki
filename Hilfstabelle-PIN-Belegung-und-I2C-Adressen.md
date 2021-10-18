@@ -173,6 +173,10 @@ Hierfür muss die kleine Leiterbahn zum Standard-PIN mit einem scharfen Messer d
 Besondere Beachtung ist noch dem Modul WS2812B RGB HW-705 zu schenken:  
 Dieses darf nicht mit einem Shield benutzt werden, welches sich über SCL/SDA ansteuern lässt.
 
+**Die Verwendung des PINs D4 (GPIO2) wird im Zusammenhang mit dem Projekt IoT4School nicht empfohlen, da dieser PIN von der integrierten LED des Mikrocontrollers verwendet und als Status-LED aktiv gesteuert wird.**  
+Eine Ausnahme bildet der DHT HW-362, der so programmiert wurde, dass die Nutzung des PINs ermöglicht werden kann.  
+Bei Modulen, wie zum Beispiel dem RGB LED (v1.0.0), sollte daher die Standardbelegung durch Löten verändert werden.  
+
 ***
 # I2C-Adressen
 <table>
