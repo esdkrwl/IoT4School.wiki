@@ -171,19 +171,27 @@ Das Ergebnis dieser Implementierung sollte nun wie folgt aussehen:
 ## Realisierung weiterer IoT4School-Projekte mithilfe von BIPES und Node-RED
 
 Das, in den beiden vorherigen Abschnitten, definierte Beispiel soll exemplarisch das Arbeiten mit IoT4School veranschaulichen.  
-Sowohl Node-RED und BIPES verfügen über weitere Blöcke beziehungsweise Knoten, die genutzt werden können, um noch eine Vielzahl weiterer IoT-Projekte zu realisieren, jedoch kann aufgrund des Zeitaufwandes nicht für jeden Block bzw. Knoten ein Anwendungsszenario zur Verfügung gestellt werden.  
+Sowohl Node-RED und BIPES verfügen über weitere Blöcke beziehungsweise Knoten, die genutzt werden können, um noch eine Vielzahl weiterer IoT-Projekte zu realisieren.  
+Jedoch kann aufgrund des Zeitaufwandes nicht für jeden Block oder Knoten ein Anwendungsszenario zur Verfügung gestellt werden.  
 
 Um jedoch eine Hilfestellung bei der Implementierung der weiteren Blöcke zu erhalten, stehen Ihnen sowohl in BIPES als auch Node-RED Kurzinfos zur Verfügung, die Ihnen bei der Implementation helfen sollen.
 
 **BIPES**:  
 Fahren Sie mit der Maus über den gewünschten Block, um sich für diesen eine Kurzinfo anzeigen zu lassen:  
-![bipes_tooltip][bipes_tooltip]  
+![bipes_tooltip][bipes_tooltip] 
 
-**Node-RED**
-
+Zusätzlich enthalten die Blöcke eine Eingabe-Validierung, sodass falsche Werte automatisch korrigiert werden.  
+Über fehlende Eingaben werden Sie ebenfalls benachrichtigt:  
+![bipes_warning][bipes_warning]
   
 
+**Node-RED**:  
+Klicken Sie auf den Knoten, zu dem Sie weitere Informationen erhalten wollen.  
+Durch einen Klick auf das Buch-Symbol in der oberen, rechten Ecke der Benutzeroberfläche, können Sie sich die Hilfe anzeigen lassen:  
+![node_red_help][node_red_help]
 
+Außerdem befindet sich eine kurze Dokumentation der jeweiligen Knoten auf folgender Webseite: [node-red-contrib-iot4school][9]   
+  
 [1]: https://github.com/esdkrwl/IoT4School/wiki/Raspberry-Pi-Einrichtung-mit-Image
 [2]: https://github.com/esdkrwl/IoT4School/wiki/Raspberry-Pi-Einrichtung-ohne-Image
 [3]: https://github.com/esdkrwl/IoT4School/wiki/Wemos-D1-mini-(ESP8266)-Einrichtung
@@ -192,10 +200,12 @@ Fahren Sie mit der Maus über den gewünschten Block, um sich für diesen eine K
 [6]: https://github.com/esdkrwl/IoT4School/wiki/Wemos-D1-mini-(ESP8266)-Einrichtung#abschluss-der-konfiguration
 [7]: https://github.com/esdkrwl/IoT4School/wiki/Zugangsdaten
 [8]: https://programmerwiki.com/article/656666148/
+[9]: https://flows.nodered.org/node/node-red-contrib-iot4school
 
 
 [iot_setup_block]: https://user-images.githubusercontent.com/85675092/137645681-0a5df423-326a-4771-a5be-208a8b1b495b.png 
 [bipes_tooltip]: https://user-images.githubusercontent.com/85675092/137818317-cb22d59c-4e01-420c-993d-de88b693c7c2.png
+[bipes_warning]: https://user-images.githubusercontent.com/85675092/137820688-041afdc2-4c27-4006-abd9-1a9d5cbfedf6.png
 [wlan_symbol]: https://user-images.githubusercontent.com/85675092/137646918-94db59cd-510c-46d7-b151-d09dba4bcf9a.png
 [bipes_network]: https://user-images.githubusercontent.com/85675092/137647009-c6349c10-a898-4336-8703-905e51443bd7.png
 [webrepl_fail]: https://user-images.githubusercontent.com/85675092/137647486-3b828d55-7f66-429b-a081-a3a7447d5c54.png
@@ -206,5 +216,6 @@ Fahren Sie mit der Maus über den gewünschten Block, um sich für diesen eine K
 [download_button]: https://user-images.githubusercontent.com/85675092/137803337-75a02c09-5e24-4766-89d7-200c63726b04.png
 [trash_button]: https://user-images.githubusercontent.com/85675092/137803720-1c80c5af-06ae-4b1c-99a3-e7ba308f7103.png
 [node_red_iot4school]: https://user-images.githubusercontent.com/85675092/137811222-000f0a43-f4be-4248-9d0a-3fd65fb8c47e.png
+[node_red_help]: https://user-images.githubusercontent.com/85675092/137819938-10153802-d9f4-4f65-b1f7-d3430dbd9890.png
 [node_red_edit]: https://user-images.githubusercontent.com/85675092/137814148-debe1571-74fa-43dc-87ac-3d8c44ebba53.png
 [node_red_deploy]: https://user-images.githubusercontent.com/85675092/137817827-e59e31ad-6dcc-437e-943d-3945b0cdcc48.png
