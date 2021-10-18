@@ -128,7 +128,21 @@ Sollten Sie die Zugangsdaten nicht verändert haben, entnehmen Sie diese der fol
 Im linken Teil der Node-RED Benutzeroberfläche stehen Ihnen im Bereich IoT4School diverse Node-RED Knoten zur Verfügung:   
 ![node_red_iot4school][node_red_iot4school]   
 
-Zieh
+Ziehen Sie den `Sensor`-Knoten in den Arbeitsbereich und konfigurieren diesen mittels Doppelklick auf den Knoten:  
+<img src="https://user-images.githubusercontent.com/85675092/137811987-80a89663-943f-4d8d-a53b-8ce1e3f164c3.png" width="600">  
+
+Sollten die Werte in der Klappliste nicht verfügbar sein, können Sie neue Werte über das Stift-Symbol () hinzufügen.
+
+* `Server`: Eingabe der Raspberry Pi IP-Adresse oder des Hostnamens
+* `Geräte ID`: Enstpricht dem Namen des Mikrocontrollers (unter anderem aus der Datenbank ablesbar)  
+* `Sensor`: Name des Sensors
+  * Entnehmen Sie diesen aus dem Initialisierungsblock von BIPES. 
+ Initialisiere ### [...] (### entspricht dem Namen, den man unter `Sensor` einträgt)
+* `Modul ID`: In BIPES vergebener Name des Moduls
+* `QoS`: Dienstgüte, mit dem die Kommunikation zwischen den Beteiligten stattfindet
+  * Für weitere Informationen zu MQTT QoS schauen Sie [hier][8]
+* `Name`: Name zur Identifizierung innerhalb von Node-RED (Kann frei gewählt werden)  
+
 
 
 
@@ -145,6 +159,7 @@ Zieh
 [5]: https://github.com/esdkrwl/IoT4School/wiki/Hilfstabelle-PIN-Belegung-und-I2C-Adressen
 [6]: https://github.com/esdkrwl/IoT4School/wiki/Wemos-D1-mini-(ESP8266)-Einrichtung#abschluss-der-konfiguration
 [7]: https://github.com/esdkrwl/IoT4School/wiki/Zugangsdaten
+[8]: https://programmerwiki.com/article/656666148/
 
 
 [iot_setup_block]: https://user-images.githubusercontent.com/85675092/137645681-0a5df423-326a-4771-a5be-208a8b1b495b.png 
