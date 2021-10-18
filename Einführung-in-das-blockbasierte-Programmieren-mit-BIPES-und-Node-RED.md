@@ -1,5 +1,9 @@
 Diese Anleitung zeigt Ihnen, wie Sie praktisch mit der IoT4School-Umgebung arbeiten können, um blockbasiert diverse IoT-Projekte umsetzen zu können.  
 
+Die Abschnitte sind unterteilt in:
+* Blockbasierte Initialisierung der Module (BIPES)
+* Blockbasierte Einrichtung der Kommunikation zwischen den Modulen (Node-RED)
+
 Folgende Anleitungen sollten abgeschlossen sein und werden für diese Anleitung vorausgesetzt:  
 * [Raspberry Einrichtung mit Image [Für Einsteigende]][1] **ODER** [Raspberry Einrichtung ohne Image [Für erfahrene Anwendende]][2]  
 * [Wemos D1 Mini Ersteinrichtung und Konfiguration][3]  
@@ -10,12 +14,13 @@ Des weiteren müssen die, zu den Mikrocontrollern und den Shields mitgelieferten
 Für weitere Informationen hierzu stehen Ihnen im Internet zahlreiche Videoanleitungen zur Verfügung, unter anderem Folgende: [Buchsen an ESP8266 löten][4]
 
 ***
-
 Im Folgenden wird beispielhaft gezeigt, wie man mithilfe von BIPES und Node-RED einen "Smart-Button" entwickelt, der eine RGB-LED über MQTT ansteuert.  
 Hierfür benötigen Sie:
 * 2x Wemos D1 mini Mikrocontroller
 * 1x Wemos 1-BUTTON Shield
-* 1x Wemos RGB LED Shield (oder Wemos-kompatible Drittanbieter Shields)
+* 1x Wemos RGB LED Shield (oder Wemos-kompatible Drittanbieter Shields)  
+
+## Blockbasierte Initialisierung der Module (BIPES)  
 
 Stecken Sie einen Wemos D1 mini Mikrocontroller mit einem 1-Button Shield zusammen.
 Den zweiten Mikrocontroller verbinden Sie mit dem RGB LED Shield.  
@@ -40,9 +45,8 @@ Zur Auswahl stehen diverse Blöcke für das 1-Button Shield:
 Ziehen Sie den Initialisierungsblock in den IoT4School-Setup Block.  
 Bei Bedarf können Sie den Namen der Modul-ID über den Pfeil neben dem `i` anpassen.  
 So sollte Ihr Arbeitsbereich nun aussehen (In diesem Beispiel wurde die Modul-ID zu `Smartie` geändert):  
-<img src="https://user-images.githubusercontent.com/85675092/137646639-c4500387-e527-4203-8ca4-4cf2ca81e963.png" width="400"> 
+<img src="https://user-images.githubusercontent.com/85675092/137646639-c4500387-e527-4203-8ca4-4cf2ca81e963.png" width="400">  
 
-   
 Achten Sie darauf, den richtigen Zugriffs-PIN anzugeben.  
 Es ist automatisch der Zugriffs-PIN hinterlegt, mit dem die Shields im Werkszustand ausgeliefert werden.  
 
@@ -95,6 +99,30 @@ Dies können Sie nachvollziehen, in dem sie über die IoT4School-Datenbank einen
 In der WebREPL-Konsole erscheint folgende Ausgabe:  
 ![weprepl_blink][weprepl_blink]
 
+Der erste Mikrocontroller ist damit bereits programmiert.  
+Das Projekt kann bei Bedarf mithilfe des Herunterladen-Symbols (![download_button][download_button]) lokal als `.xml` abgespeichert werden.  
+Über das Hochladen-Symbol (![upload_button][upload_button]) kann die so abgespeicherte Datei wieder aufgerufen werden.  
+
+Um mit der Programmierung des anderen Mikrocontrollers über BIPES zu starten, kann die Seite einfach aktualisiert werden.  
+Alternativ können Sie über das Mülleimer-Symbol (![trash_button][trash_button]) alle Blöcke oder, durch das Auswählen einzelner Blöcke und dem Betätigen der ENTF-Taste, ausgewählte Blöcke entfernen.  
+Sollten Sie alle Blöcke entfernen, fügen Sie den IoT4School-Setup Block wieder hinzu:  
+<img src="https://user-images.githubusercontent.com/85675092/137804264-ce9cc72a-1d5f-40cc-b5cb-9d18a1d0ce13.png" width="300">  
+
+Die Programmierung des zweiten Mikrocontrollers, unter Benutzung der RGB_LED, geschieht analog zum ersten Mikrocontroller:    
+<img src="https://user-images.githubusercontent.com/85675092/137806073-7fbf37ad-2c8a-40e8-8acf-4bfb2f844514.png" width="400">  
+(In diesem Beispiel wurde die Modul-ID zu `Leuchti` geändert und ein anderer Zugriffs-PIN benutzt.  
+Der Grund für die veränderte PIN-Auswahl wird [hier][5] ausgeführt.)  
+
+Achten Sie darauf, unter `Network` nun die entsprechenden Zugangsdaten für den zweiten Mikrocontroller einzugeben.  
+(In diesem Beispiel wurde für den zweiten Mikrocontroller die Geräte-ID `wemos2` verwendet.)
+
+Hiermit ist die blockbasierte Initialisierung innerhalb von BIPES abgeschlossen.  
+
+## Blockbasierte Einrichtung der Kommunikation zwischen den Modulen (Node-RED)
+
+
+
+
 
 
 
@@ -116,3 +144,6 @@ In der WebREPL-Konsole erscheint folgende Ausgabe:
 [webrepl_success]: https://user-images.githubusercontent.com/85675092/137647525-8c704572-5837-4d44-bbdf-44e94706cae0.png
 [weprepl_blink]: https://user-images.githubusercontent.com/85675092/137648541-f3019036-4354-4403-93b3-e4f8fa4c5c1b.png
 [stop_running_program]: https://user-images.githubusercontent.com/85675092/137647635-320e7fed-0c60-40e9-a0ce-79d6cdd1eefa.png
+[upload_button]: https://user-images.githubusercontent.com/85675092/137803135-7d62d195-42a5-4cb6-8633-15b26461b0d5.png
+[download_button]: https://user-images.githubusercontent.com/85675092/137803337-75a02c09-5e24-4766-89d7-200c63726b04.png
+[trash_button]: https://user-images.githubusercontent.com/85675092/137803720-1c80c5af-06ae-4b1c-99a3-e7ba308f7103.png
