@@ -36,7 +36,7 @@ stehen [hier][6] im Repository in Form von `.xml`-Dateien zur Verfügung.
 Diese können über den Import Button eingebunden werden:  
 <img src="https://user-images.githubusercontent.com/85675092/136712948-586b75e7-d40a-4274-9135-03f02fb47405.png" width="150">  
 
-![google_block_factory][google_block_factory]  
+![][google_block_factory]  
 
 Namenskonvention der Blöcke ist iot\__modulname_\__funktion_.  
 Neben dem Initialisierungs-Block wurden noch folgende, weitere Funktions-Blöcke für den Motor-Aktor erstellt:  
