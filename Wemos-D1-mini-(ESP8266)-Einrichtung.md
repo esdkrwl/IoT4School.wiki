@@ -6,16 +6,16 @@ einer integrierten Entwicklungsumgebung für Python.
 Voraussetzung dieser Anleitung ist ein für IoT4School vorbereiteter Raspberry Pi.  
 
 Um ihren Raspberry Pi für IoT4School vorzubereiten, folgen Sie den Schritten einer der beiden Anleitungen:  
-* [Raspberry Einrichtung mit Image [Für Einsteigende]](https://github.com/esdkrwl/IoT4School/wiki/Raspberry-Pi-Einrichtung-mit-Image)  
-* [Raspberry Einrichtung ohne Image [Für erfahrene Anwendende]](https://github.com/esdkrwl/IoT4School/wiki/Raspberry-Pi-Einrichtung-ohne-Image)  
+- [Raspberry Einrichtung mit Image [Für Einsteigende]](https://github.com/esdkrwl/IoT4School/wiki/Raspberry-Pi-Einrichtung-mit-Image)  
+- [Raspberry Einrichtung ohne Image [Für erfahrene Anwendende]](https://github.com/esdkrwl/IoT4School/wiki/Raspberry-Pi-Einrichtung-ohne-Image)  
 
 Wurde das IoT4School-Abbild verwendet, ist [Thonny][1] bereits auf dem Raspberry Pi installiert.  
 Auch müssen keine USB-Treiber installiert werden, da diese schon im Betriebssystem integriert sind.  
 
 Die Anleitung bezieht beschreibt daher die Erstkonfiguration und die Aktualisierung mithilfe des Raspberry Pis.  
 Für Windows- und Mac-Systeme sollte die Anleitung analog durchzuführen sein, jedoch sind hier folgende, zusätzliche Schritte auszuführen:  
-* Installation von Thonny ([LINK][1]), falls nicht installiert (Für weitere Informationen zur Installation siehe [hier][2])
-* Installation des USB-Treibers (Windows: [Download][3])  
+- Installation von Thonny ([LINK][1]), falls nicht installiert (Für weitere Informationen zur Installation siehe [hier][2])  
+- Installation des USB-Treibers (Windows: [Download][3])  
 (Für Mac nur nötig, falls die Betriebssystem Version älter als 10.14 Mojave. Siehe [hier][3].)  
 
 ## Ersteinrichtung
@@ -24,8 +24,8 @@ Wenn noch nicht durchgeführt, laden Sie sich den kompletten Inhalt des Reposito
 ![github_download_code][github_download_code]  
 Entpacken Sie das Verzeichnis und kopieren die entpackten Dateien auf den Raspberry Pi oder Ihrem PC.  
 
-Starten Sie das Programm, in dem Sie oben links in der Benutzeroberfläche auf das "Himbeer"-Symbol klicken und über den Punkt `Programming` die `Thonny Python IDE` auswählen:      
-![desktop_start_thonny][desktop_start_thonny]
+Starten Sie das Programm, in dem Sie oben links in der Benutzeroberfläche auf das "Himbeer"-Symbol klicken und über den Punkt `Programming` die `Thonny Python IDE` auswählen:  
+<img src="https://user-images.githubusercontent.com/85675092/137418583-445b8128-b197-4359-b043-19ce7b5f8aca.png" width="600">  
 
 Sollte Thonny im "einfachen Modus" starten, wehchseln Sie in den "normalen Modus" über den Button in der rechten, oberen Ecke.  
 Anschließend muss Thonny neu gestartet werden.
@@ -73,11 +73,11 @@ Diese sollte sich daraufhin öffnen:
 <img src="https://user-images.githubusercontent.com/85675092/137604504-ef699d2c-a8ac-4ed4-ad7a-154def29aa4d.png" width="350">  
 Achten Sie auf die eckigen Klammern um den Namen der Datei! Sollten diese fehlen, haben sie wohlmöglich die `device_config.json` auf dem Raspberry Pi geöffnet.  
 In dieser Datei lassen sich folgende Dinge konfigurieren:  
-* `name` (Geräte-ID, mit dem sich das Gerät am MQTT-Server anmeldet. Außerdem Name des Zugriffspunkts bei fehlgeschlagener WLAN- bzw. MQTT-Verbindung.)
-* `ap_mode_password` (Passwort, mit dem man sich mit dem Gerät im Zugriffspunkt-Modus verbinden kann.)
-* `webrepl_password` (Passwort für den kabellosen Zugriff auf den Mikrocontroller, sobald sich dieser am MQTT-Server angemeldet hat)
-* `wireless_config` (Hier lassen sich die SSID und das Passwort des Netzwerks eintragen, mit dem sich der Mikrocontroller verbinden soll.)
-* `mqtt_settings` (Angabe des MQTT-Servers sowie des MQTT-Ports. Bei Verwendung des IoT4School-Images muss an dieser Stelle nichts angepasst werden.)  
+- `name` (Geräte-ID, mit dem sich das Gerät am MQTT-Server anmeldet. Außerdem Name des Zugriffspunkts bei fehlgeschlagener WLAN- bzw. MQTT-Verbindung.)  
+- `ap_mode_password` (Passwort, mit dem man sich mit dem Gerät im Zugriffspunkt-Modus verbinden kann.)  
+- `webrepl_password` (Passwort für den kabellosen Zugriff auf den Mikrocontroller, sobald sich dieser am MQTT-Server angemeldet hat)  
+- `wireless_config` (Hier lassen sich die SSID und das Passwort des Netzwerks eintragen, mit dem sich der Mikrocontroller verbinden soll.)  
+- `mqtt_settings` (Angabe des MQTT-Servers sowie des MQTT-Ports. Bei Verwendung des IoT4School-Images muss an dieser Stelle nichts angepasst werden.)  
 
 **Wichtig:** Der Name sollte einmalig vergeben werden, weil dieser ein Identifikator für das Zustellen von MQTT-Nachrichten ist.  
 Ansonsten kann es dazu kommen, dass zwei Geräte mit selbem Namen die selbe Nachricht erhalten.
@@ -96,7 +96,7 @@ In diesem Fall ist die Einrichtung des Gerätes abgeschlossen.
 Bei Misserfolg blinkt die LED, hört aber dann auf zu leuchten. Die Verbindung zum Netzwerk fehlgeschlagen und das Gerät wechselt nun in den Zugriffspunkt-Modus.  
 
 Nehmen Sie sich ein beliebiges, WLAN-fähiges Gerät (Zum Beispiel PC, Mobiltelefon, Tablet) und verbinden sich mit dem Zugriffspunkt:  
-![wlan_connected][wlan_connected]  
+![wlan_connected][wlan_connected]
 Der Name des Zugriffspunkts entspricht `name` aus der `device_config.json` (Standard: wemos9999).  
 Das Passwort entspricht `ap_mode_password` aus der `device_config.json` (Standard: 12345678).
 
@@ -113,8 +113,9 @@ Verbinden Sie sich erneut mit dem Zugangspunkt, geben `192.168.4.1` in die Adres
 Wählen Sie das Netzwerk aus, mit dem auch der Raspberry Pi verbunden ist und hinterlegen diesen als MQTT-Server.  
 Dies kann sowohl über die IP-Adresse als auch über den Hostnamen des Raspberry Pis erfolgen.  
 
-Nach der Eingabe der Daten klicken Sie auf `Connect`. Sollte die Verbindung erfolgreich sein, erhalten Sie darüber eine Meldung im Browser:  
-![network_success][network_success]  
+Nach der Eingabe der Daten klicken Sie auf `Connect`.  
+Sollte die Verbindung erfolgreich sein, erhalten Sie darüber eine Meldung im Browser:  
+<img src="https://user-images.githubusercontent.com/85675092/137607829-03ee1555-8f7f-4e39-b939-fb5d5a3c7137.png" width="400">  
 Die LED auf dem Mikrocontroller sollte nun auch durchgängig angeschaltet sein.
 
 Bei Misserfolg werden Sie ebenfalls informiert und das Gerät zeigt Ihnen an, ob das Problem an der Verbindung zum WLAN-Netzwerk oder zum MQTT-Server lag.  
@@ -124,7 +125,7 @@ Stellen Sie sicher, dass der Raspberry Pi eingeschaltet ist und sich im selben N
 Zum Abschluss können Sie nun noch einmal über die Datenbank der IoT4School-Website prüfen, ob das Gerät als "Verbunden" gelistet ist.  
 Hier können Sie noch einmal nachlesen, wie Sie auf die IoT4School-Webseite zugreifen: [Zugriff IoT4School Webseite][5].  
 
-Wechseln Sie zum Reiter `Datenbank` und prüfen Sie, ob das eben konfigurierte Gerät in der Liste auftaucht:
+Wechseln Sie zum Reiter `Datenbank` und prüfen Sie, ob das eben konfigurierte Gerät in der Liste auftaucht:  
 <img src="https://user-images.githubusercontent.com/85675092/137608510-bce6240c-d7ca-4aa7-8d9e-dada65bdef13.png" width="700">  
 
 Sollte das Gerät verbunden sein, kann man dieses über den Button `Blink!` kurz zum Blinken bringen.  
@@ -140,8 +141,8 @@ Da Sie erfolgreich Ihren ersten Mikrocontroller in die IoT4School-Umgebung integ
 
 Die Aktualisierung des Gerätes geschieht analog zur Ersteinrichtung.  
 Laden Sie sich die aktuellste Version des Repositories herunter und führen folgende Schritte aus:    
-* [Aktualisierung der MicroPython-Firmware][6]  
-* [Aktualisierung der Wemos D1 mini Python-Skripte][7]
+- [Aktualisierung der MicroPython-Firmware][6]  
+- [Aktualisierung der Wemos D1 mini Python-Skripte][7]  
 
 Nicht bei jedem Update der Python-Skripte ist auch ein Update der Firmware erforderlich.  
 Ein Update der Firmware ist nur erforderlich, wenn neue Module entwickelt wurden, dessen Bibliotheken in die MicroPython-Firmware integriert wurden.  
@@ -159,4 +160,3 @@ Die Module können Sie in diesem Fall erst nutzen, sobald sie ein Update auf ein
 [thonny_intepreter]: https://user-images.githubusercontent.com/85675092/137419674-98922f8f-3b26-4734-81aa-086c8814054d.png
 [thonny_firmware_flash]: https://user-images.githubusercontent.com/85675092/137420510-7b37fd0f-5d39-4482-8758-98fbf33df77e.png
 [wlan_connected]: https://user-images.githubusercontent.com/85675092/137607772-42519dc9-2cf1-4b52-97d0-077603e16d2c.png
-[network_success]: https://user-images.githubusercontent.com/85675092/137607829-03ee1555-8f7f-4e39-b939-fb5d5a3c7137.png
