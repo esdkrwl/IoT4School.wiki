@@ -1,22 +1,27 @@
+# Erzeugen einer eigenen MicroPython Firmware
+
 Diese Kurzanleitung richtet sich an Entwickelnde, die Anpassungen an der, [hier][1] im Repository zur Verfügung gestellten, MicroPython-Firmware vornehmen wollen.  
 
 Voraussetzung zum Durchführen dieser Anleitung:  
-* PC mit installierter VirtualBox-Umgebung inklusive Oracle VM VirtualBox Extension Pack (Download [hier][4])
-* [Putty](https://www.putty.org/) oder ein ähnliches SSH-Tool für den Zugriff auf die VM
-* [WinSCP](https://winscp.net/eng/download.php) oder eine alternative SFTP-Software (wie z.B. FileZilla)
+
+- PC mit installierter VirtualBox-Umgebung inklusive Oracle VM VirtualBox Extension Pack (Download [hier][4])  
+- [Putty](https://www.putty.org/) oder ein ähnliches SSH-Tool für den Zugriff auf die VM  
+- [WinSCP](https://winscp.net/eng/download.php) oder eine alternative SFTP-Software (wie z.B. FileZilla)  
 
 Alle Skripte, die im Ordner [`frozen`][2] des Repositories zu finden sind, sind aufgrund der Einsparung von Arbeitsspeicher direkt in die Micropython-Firmware integriert worden. Man spricht hierbei vom "Einfrieren von Modulen". (Weitere Informationen: [Frozen Modules][8])  
 Hierbei handelt es sich größtenteils um die Handhabung der Netzwerk- und MQTT-Verbindung, welche im Normalfall nicht angepasst werden muss.
 
-Dennoch kann eine Anpassung der Firmware aus folgenden Gründen notwendig sein:
-* Anpassung der Logik für die Netzwerk- und MQTT- Initialisierung
-* Direkte Integration weiterer Bibliotheken zur Einsparung von Arbeitsspeicher
-* Fehlerbehebung und Aktualisierung der vorhandenen, eingefrorenen Module  
+Dennoch kann eine Anpassung der Firmware aus folgenden Gründen notwendig sein:  
+
+- Anpassung der Logik für die Netzwerk- und MQTT- Initialisierung  
+- Direkte Integration weiterer Bibliotheken zur Einsparung von Arbeitsspeicher  
+- Fehlerbehebung und Aktualisierung der vorhandenen, eingefrorenen Module  
 
 Für das Erzeugen einer eigenen Firmware wird die `esp-open-sdk`-Werkzeugkette benötigt.  
-Der Prozess des Baus dieser Werkzeugkette, lässt sich aus folgenden, beiden GitHub-Projekten ableiten: 
-* https://github.com/pfalcon/esp-open-sdk  
-* https://github.com/micropython/micropython/tree/master/ports/esp8266  
+Der Prozess des Baus dieser Werkzeugkette, lässt sich aus folgenden, beiden GitHub-Projekten ableiten:  
+
+- https://github.com/pfalcon/esp-open-sdk  
+- https://github.com/micropython/micropython/tree/master/ports/esp8266  
 
 Des weiteren ist [hier][3] ein englisches Video zu finden, welches diesen Prozess veranschaulicht.  
 
@@ -37,7 +42,7 @@ Dies wird der Port sein, mit dem sie per Putty oder WinSCP auf die VM zugreifen 
 
 Starten Sie die VM und warten Sie, bis diese vollständig hochgefahren ist.
 Öffnen Sie nun WinSCP und verbinden sich per SFTP mit der VM:  
-![winscp][winscp]  
+<img src="https://user-images.githubusercontent.com/85675092/137634508-f59469a8-d44d-41c3-9f86-0d1d33ebfcad.png" width="350">  
 IP-Adresse lautet 127.0.0.1 (localhost).    
 Benutzername lautet `micro`. Das Kennwort entspricht dem Benutzernamen.  
 
@@ -49,7 +54,7 @@ Nehmen Sie Ihren Wünschen entsprechend Anpassungen vor, indem Sie Module von Ih
  
 Nun können Sie sich mit dem Terminal der virtuellen Maschine verbinden. Dies können Sie entweder über Putty machen oder direkt über VirtualBox.  
 Über Putty geben Sie folgende Daten, wie im Bild zu sehen, ein:  
-![putty][putty]
+<img src="https://user-images.githubusercontent.com/85675092/137634912-cc6e62ce-5188-41cb-8e4a-162d33a5f9fe.png" width="300">  
 
 Bei der Benutzernamen- und Passwort-Abfrage geben Sie jeweils `micro` ein.  
 Um den Erzeugungsprozess der Firmware zu starten, führen Sie folgende Befehle im Terminal aus:  
@@ -98,5 +103,3 @@ In diesem Fall muss eine aktualisierte Version des Ubuntu-Abbildes inklusive akt
 
 
 [virtualbox_port_forwarding]: https://user-images.githubusercontent.com/85675092/137634387-ab56ffff-4908-49d0-bee9-17cd2c109c05.png
-[winscp]: https://user-images.githubusercontent.com/85675092/137634508-f59469a8-d44d-41c3-9f86-0d1d33ebfcad.png
-[putty]: https://user-images.githubusercontent.com/85675092/137634912-cc6e62ce-5188-41cb-8e4a-162d33a5f9fe.png
