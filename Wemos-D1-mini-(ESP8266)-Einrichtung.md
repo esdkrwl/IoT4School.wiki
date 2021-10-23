@@ -126,7 +126,7 @@ Zum Abschluss können Sie nun noch einmal über die Datenbank der IoT4School-Web
 Hier können Sie noch einmal nachlesen, wie Sie auf die IoT4School-Webseite zugreifen: [Zugriff IoT4School Webseite][5].  
 
 Wechseln Sie zum Reiter `Datenbank` und prüfen Sie, ob das eben konfigurierte Gerät in der Liste auftaucht:  
-<img src="https://user-images.githubusercontent.com/85675092/137608510-bce6240c-d7ca-4aa7-8d9e-dada65bdef13.png" width="700">  
+![iot4school_datenbank][iot4school_datenbank]    
 
 Sollte das Gerät verbunden sein, kann man dieses über den Button `Blink!` kurz zum Blinken bringen.  
 Dies kann der Identifikation der Geräte dienen, insbesondere, wenn versehentlich zwei Geräte mit der selben Geräte-ID konfiguriert wurden.  
@@ -160,3 +160,4 @@ Die Module können Sie in diesem Fall erst nutzen, sobald sie ein Update auf ein
 [thonny_intepreter]: https://user-images.githubusercontent.com/85675092/137419674-98922f8f-3b26-4734-81aa-086c8814054d.png
 [thonny_firmware_flash]: https://user-images.githubusercontent.com/85675092/137420510-7b37fd0f-5d39-4482-8758-98fbf33df77e.png
 [wlan_connected]: https://user-images.githubusercontent.com/85675092/137607772-42519dc9-2cf1-4b52-97d0-077603e16d2c.png
+[iot4school_datenbank]: https://user-images.githubusercontent.com/85675092/137608510-bce6240c-d7ca-4aa7-8d9e-dada65bdef13.png
