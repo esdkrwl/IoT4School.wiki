@@ -6,6 +6,7 @@ einer integrierten Entwicklungsumgebung für Python.
 Voraussetzung dieser Anleitung ist ein für IoT4School vorbereiteter Raspberry Pi.  
 
 Um ihren Raspberry Pi für IoT4School vorzubereiten, folgen Sie den Schritten einer der beiden Anleitungen:  
+
 - [Raspberry Einrichtung mit Image [Für Einsteigende]](https://github.com/esdkrwl/IoT4School/wiki/Raspberry-Pi-Einrichtung-mit-Image)  
 - [Raspberry Einrichtung ohne Image [Für erfahrene Anwendende]](https://github.com/esdkrwl/IoT4School/wiki/Raspberry-Pi-Einrichtung-ohne-Image)  
 
@@ -14,6 +15,7 @@ Auch müssen keine USB-Treiber installiert werden, da diese schon im Betriebssys
 
 Die Anleitung bezieht beschreibt daher die Erstkonfiguration und die Aktualisierung mithilfe des Raspberry Pis.  
 Für Windows- und Mac-Systeme sollte die Anleitung analog durchzuführen sein, jedoch sind hier folgende, zusätzliche Schritte auszuführen:  
+
 - Installation von Thonny ([LINK][1]), falls nicht installiert (Für weitere Informationen zur Installation siehe [hier][2])  
 - Installation des USB-Treibers (Windows: [Download][3])  
 (Für Mac nur nötig, falls die Betriebssystem Version älter als 10.14 Mojave. Siehe [hier][3].)  
@@ -73,6 +75,7 @@ Diese sollte sich daraufhin öffnen:
 <img src="https://user-images.githubusercontent.com/85675092/137604504-ef699d2c-a8ac-4ed4-ad7a-154def29aa4d.png" width="350">  
 Achten Sie auf die eckigen Klammern um den Namen der Datei! Sollten diese fehlen, haben sie wohlmöglich die `device_config.json` auf dem Raspberry Pi geöffnet.  
 In dieser Datei lassen sich folgende Dinge konfigurieren:  
+
 - `name` (Geräte-ID, mit dem sich das Gerät am MQTT-Server anmeldet. Außerdem Name des Zugriffspunkts bei fehlgeschlagener WLAN- bzw. MQTT-Verbindung.)  
 - `ap_mode_password` (Passwort, mit dem man sich mit dem Gerät im Zugriffspunkt-Modus verbinden kann.)  
 - `webrepl_password` (Passwort für den kabellosen Zugriff auf den Mikrocontroller, sobald sich dieser am MQTT-Server angemeldet hat)  
@@ -140,7 +143,8 @@ Da Sie erfolgreich Ihren ersten Mikrocontroller in die IoT4School-Umgebung integ
 ## Aktualisierung
 
 Die Aktualisierung des Gerätes geschieht analog zur Ersteinrichtung.  
-Laden Sie sich die aktuellste Version des Repositories herunter und führen folgende Schritte aus:    
+Laden Sie sich die aktuellste Version des Repositories herunter und führen folgende Schritte aus:  
+
 - [Aktualisierung der MicroPython-Firmware][6]  
 - [Aktualisierung der Wemos D1 mini Python-Skripte][7]  
 
