@@ -215,6 +215,7 @@ Dies wird, analog zum Verändern des PINs, auch mithilfe des Zusammenlötens zwe
 Meistens steht neben diesen Kontaktflächen "AD", "ADR" oder der Hexadezimal-Wert der Adressen, die dem Shield zugewiesen werden können:  
 <img src="https://user-images.githubusercontent.com/85675092/137415179-577ca727-897d-46bc-b21a-c078eefcf1f2.jpg" width="200">  
 
+[table_pin]: https://user-images.githubusercontent.com/85675092/138542825-6c903a55-5171-493a-a188-c61dfab7ce00.png
 [shields_back]: https://user-images.githubusercontent.com/85675092/137412215-634f84ad-d401-4d9d-a3ce-c44ea474c5a6.jpg
 [i2c_shields]: https://github.com/esdkrwl/IoT4School/wiki/Hilfstabelle-PIN-Belegung-und-I2C-Adressen/_edit#i2c-adressen
 [i2c_addr_pins]: https://user-images.githubusercontent.com/85675092/137415179-577ca727-897d-46bc-b21a-c078eefcf1f2.jpg
