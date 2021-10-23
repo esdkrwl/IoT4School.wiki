@@ -170,10 +170,10 @@ Abschließend verbinden Sie noch den eingerichteten Sensor-Knoten und den Aktor-
 Bestätigen Sie die vorgenommenen Änderungen durch Klick auf den `Übernahme (deploy)`-Button in der oberen, rechten Ecke der Benutzeroberfläche:  
 ![node_red_deploy][node_red_deploy]
 
-Das Ergebnis dieser Implementierung sollte nun wie folgt aussehen:
-* Bei einem einfachen Klick auf das Smart_Button-Modul sollte die RGB_LED mit einer Helligkeit von 100% leuchten
-  * Wurde kein Farbwert definiert, leuchtet die LED nach Moduldefinition standardmäßig mit folgendem RGB-Wert: (0,177,193)
-* Bei einem Doppelklick wird der vordefinierte Farbwert in diesem Fall durch den RGB-Wert (255,0,0) ersetzt, was der Farbe rot entspricht.
+Das Ergebnis dieser Implementierung sollte nun wie folgt aussehen:  
+- Bei einem einfachen Klick auf das Smart_Button-Modul sollte die RGB_LED mit einer Helligkeit von 100% leuchten  
+  - Wurde kein Farbwert definiert, leuchtet die LED nach Moduldefinition standardmäßig mit folgendem RGB-Wert: (0,177,193)  
+- Bei einem Doppelklick wird der vordefinierte Farbwert in diesem Fall durch den RGB-Wert (255,0,0) ersetzt, was der Farbe rot entspricht.  
  
 ## Realisierung weiterer IoT4School-Projekte mithilfe von BIPES und Node-RED
 
