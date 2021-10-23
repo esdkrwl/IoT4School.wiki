@@ -1,20 +1,21 @@
 # Raspberry Pi Einrichtung ohne Image (Für erfahrene Anwendende)
 
-Diese Anleitung kann als Dokumentation der Schritte verstanden werden, die getätigt werden müssen,  
-um den Raspberry Pi für die IoT4School-Umgebung vorzubereiten.  
+Diese Anleitung kann als Dokumentation der Schritte verstanden werden, die getätigt werden müssen, um den Raspberry Pi für die IoT4School-Umgebung vorzubereiten.  
+
 Da sich die Anleitung an erfahrenere Anwendende richtet, werden die allgemeinen Schritte zur Ersteinrichtung eines Raspberry Pis nicht genau beschrieben.  
-Es wird davon ausgegangen, dass Kenntnisse vorhanden sind, um einen Raspberry per Kommandozeile zu konfigurieren,  
-da die unten aufgeführten Befehle für die Eingabe in der Kommandozeile gedacht sind.  
-Anwendenden, die sich nicht sicher im Umgang mit dem Raspberry Pi fühlen, steht hier ein vorkonfiguriertes Image zur Verfügung.
+Es wird davon ausgegangen, dass Kenntnisse vorhanden sind, um einen Raspberry per Kommandozeile zu konfigurieren, da die unten aufgeführten Befehle für die Eingabe in der Kommandozeile gedacht sind.   
+
+Anwendenden, die sich nicht sicher im Umgang mit dem Raspberry Pi fühlen, steht hier ein vorkonfiguriertes Image zur Verfügung.  
 
 Die Terminalbefehle wurden alle unter dem "pi"-Account eingegeben.  
-Lediglich für den einmaligen Transfer von Daten über WinSCP (bzw. filezilla) wurde einfachheitshalber der "root"-Account benutzt.
+Lediglich für den einmaligen Transfer von Daten über WinSCP (bzw. filezilla) wurde einfachheitshalber der "root"-Account benutzt.  
 
 Installieren Sie die neueste Raspberry Pi OS Version von der offiziellen Raspberry Pi Website.  
 (Desktop Version mit empfohlener Software, erfahrene Nutzer können auch die minimale Variante ohne GUI installieren)  
+
 Die genauen Schritte zum Aufsetzen eines Raspberry Pis mit dem Raspberry Pi OS sind in der offiziellen [Dokumentation][1] zu finden und werden in dieser Anleitung nicht näher erläutert.
 
-Beim Erststart öffnet sich der Einrichtungsassistent. Verbinden Sie sich hier mit einem WLAN-Netzwerk mit Internetzugriff und aktualisieren Sie ihren Raspberry Pi. 
+Beim Erststart öffnet sich der Einrichtungsassistent. Verbinden Sie sich hier mit einem WLAN-Netzwerk mit Internetzugriff und aktualisieren Sie ihren Raspberry Pi.  
 (Alternativ: Verbindung per LAN zu einem internetfähigen Router und manuell den Befehl sudo apt-get update && sudo apt-get upgrade ausführen)
 
 Aktivieren Sie den "root" Account sowie den Zugriff per SSH (auch für den "root" Account).  
@@ -137,11 +138,11 @@ Nach einem Neustart kann die IoT4School-Website kann mittels (HOSTNAME/) bzw. de
 `sudo reboot`  
 
 Navigieren Sie über den Reiter `Node-RED` zu einer beliebigen Node-RED Instanz und melden sich dort mit den entsprechenden Zugangsdaten an.  
-(Wenn Sie die settings.js nicht angepasst haben, finden Sie die Zugangsdaten [hier][5].)
+(Wenn Sie die settings.js nicht angepasst haben, finden Sie die Zugangsdaten [hier][5].)  
 ![iot4school_website][iot4school_website]
 
 Klicken sie auf das "Hamburger"-Menü und wählen Sie den Punkt "Palette verwalten" aus:  
-![palette_verwaltung][palette_verwaltung]
+<img src="https://user-images.githubusercontent.com/85675092/137239660-c9ac6e6c-4158-4b6e-8e52-5438fe6f3c4d.png" width="350">  
 
 Unter Palette -> Installation suchen Sie nach "iot4school" und klicken Sie für den Eintrag "node-red-contrib-iot4school" auf den Button "Installieren":  
 ![palette_installation][palette_installation]
