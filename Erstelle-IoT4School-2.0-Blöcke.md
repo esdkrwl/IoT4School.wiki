@@ -32,9 +32,9 @@ Das Aussehen der Blöcke des **Motor-Aktors** wurde mithilfe von [Google Block F
 Die vollständige Blockdefinition für den Motor-Aktor sowie für weitere Sensoren / Aktoren  
 stehen [hier][6] im Repository in Form von `.xml`-Dateien zur Verfügung.  
 Diese können über den Import Button eingebunden werden:  
-![Import-Button][import_button] 
+<img src="https://user-images.githubusercontent.com/85675092/136712948-586b75e7-d40a-4274-9135-03f02fb47405.png" width="150">  
 
-<img src="https://user-images.githubusercontent.com/85675092/136713558-18cf997c-c76b-4d10-8361-d5b85d2920db.png" width="700">
+![google_block_factory][google_block_factory]    
 
 Namenskonvention der Blöcke ist iot\__modulname_\__funktion_.  
 Neben dem Initialisierungs-Block wurden noch folgende, weitere Funktions-Blöcke für den Motor-Aktor erstellt:  
@@ -47,13 +47,12 @@ Neben dem Initialisierungs-Block wurden noch folgende, weitere Funktions-Blöcke
 Implementiert wurden die Funktionen ab Zeile 148 der selbst entwickelten Motor Klasse aus dem [module_Motor.py][]-Skript.  
 Diese kann gerne als Grundlage für die Entwicklung weiterer Module genommen werden.  
 (Im selben Verzeichnis steht hierfür außerdem das [module_Blueprint.py][]-Skript zur Verfügung.)  
-<br>
 
 Schließlich wird pro Modul noch eine typisierte Zugriffsfunktion (Getter) erstellt:  
 - iot_motor_get_module_id ([Block][motor_get_module_id_block] / [Vorschau][motor_get_module_id_preview])  
 
-Diese Funktion wird bei der Implementierung der Blocklogik eine gesonderte Rolle spielen.  
-<br>
+Diese Funktion wird bei der Implementierung der Blocklogik eine gesonderte Rolle spielen.
+    
 
 Desweiteren sind, unter anderem auch durch die Typisierung der Module, folgende Dinge bei der Blockerstellung zu beachten:  
 - Initialisierungsblock: Der Bild-Pfad `/iot_img/motor.png` verweist auf dem Raspberry Pi zum Pfad `/var/www/iot_img/motor.png`  
@@ -161,7 +160,7 @@ Wenn ein spezielles Handling im Hauptloop gewünscht ist (z.B. wiederholtes Abfr
 muss ein entsprechender Fall in der darauffolgenden for-Schleife definiert werden.
 
 Als nächstes sind Anpassungen an der Datei `/var/www/html/BIPES/ui/core/code.js` notwendig, damit die Modul-IDs wie folgt in der Toolbox auftauchen:  
-![flyout_module_ids][flyout_module_ids]  
+<img src="https://user-images.githubusercontent.com/85675092/136855075-ea88cdd6-9559-4e2e-9fe3-7d9e3842c0f8.png" width="350">  
 Hierfür gibt es in der `code.js` eine Funktion `createFlyout`, zu der folgender, weiterer Fall hinzugefügt werden muss:
 ``` 
 case 'motor':
@@ -240,7 +239,7 @@ Darauf zu achten ist, dass der Name des Block-Typs exakt mit den Überschriften 
 Die Gleichheit zwischen `block_definitions.js` und `generator_stubs.js` ist durch die Verwendung von [Google Block Factory][5] gegeben.    
 
 Nach Einbindung sollte der Block in der Toolbox auftauchen:  
-![toolbox_block][toolbox_block]
+<img src="https://user-images.githubusercontent.com/85675092/136858579-7fdddea5-9eff-4da3-93b8-360662c7b920.png" width="350">  
 
 ### Optional: Hinterlegen von "Shadow Values"
 "Shadow Values" helfen dem Anwendenden dabei auf den ersten Blick zu sehen, die Einbindung welcher Blöcke/Eingabe welcher Werte für die korrekte Funktion des Blockes nötig sind.  
@@ -279,7 +278,7 @@ Wurden Blöcke für neue Module (Sensoren/Aktoren) entwickelt, jedoch keine Anpa
 ![no_cb_handling][no_cb_handling]  
 
 Öffnen Sie die Datei `cb_handler.py` aus dem heruntergeladenen Repository und editieren Sie die Funkion `module_callback`, indem Sie eine Abfrage nach dem vorliegenden Muster ergänzen:  
-<img src="https://user-images.githubusercontent.com/85675092/137611055-a623d3af-9a79-48a7-a5e4-0cc1e066f34b.png" width="700">  
+![cb_handler][cb_handler]   
 
 Transferieren Sie die aktualisierte Datei auf Ihren Wemos D1 mini Mikrocontroller.  
 Um weitere Informationen zur Aktualisierung Ihres Wemos D1 mini zu erhalten, schauen Sie hier: [Wemos D1 Mini Ersteinrichtung und Konfiguration][8].  
@@ -294,7 +293,7 @@ Um weitere Informationen zur Aktualisierung Ihres Wemos D1 mini zu erhalten, sch
 [7]: https://developers.google.com/blockly/guides/create-custom-blocks/operator-precedence
 [8]: https://github.com/esdkrwl/IoT4School/wiki/Wemos-D1-mini-(ESP8266)-Einrichtung
 
-[import_button]: https://user-images.githubusercontent.com/85675092/136712948-586b75e7-d40a-4274-9135-03f02fb47405.png
+[google_block_factory]: https://user-images.githubusercontent.com/85675092/136713558-18cf997c-c76b-4d10-8361-d5b85d2920db.png
 [motor_set_enabled_block]: https://user-images.githubusercontent.com/85675092/136714660-a6b324d2-59d4-406a-8726-886e4786ba56.png
 [motor_set_enabled_preview]: https://user-images.githubusercontent.com/85675092/136714431-74681278-fdc8-4a5d-9553-53a254217ddb.png
 [motor_set_disabled_block]: https://user-images.githubusercontent.com/85675092/136714660-a6b324d2-59d4-406a-8726-886e4786ba56.png
@@ -307,8 +306,7 @@ Um weitere Informationen zur Aktualisierung Ihres Wemos D1 mini zu erhalten, sch
 [motor_set_speed_preview]: https://user-images.githubusercontent.com/85675092/136715281-7326c893-a1c9-4527-ac77-cfc57e94e86f.png
 [motor_get_module_id_block]: https://user-images.githubusercontent.com/85675092/136715854-b158b19f-fd4f-48d1-9100-f8a0b1cf120f.png
 [motor_get_module_id_preview]: https://user-images.githubusercontent.com/85675092/136715877-e68589f7-6023-403b-94d5-45eb6c6a5704.png
-[flyout_module_ids]: https://user-images.githubusercontent.com/85675092/136855075-ea88cdd6-9559-4e2e-9fe3-7d9e3842c0f8.png
 [validator_block]: https://user-images.githubusercontent.com/85675092/136864245-7a56698d-565e-42c3-94c5-1a801d098ff2.png
-[toolbox_block]: https://user-images.githubusercontent.com/85675092/136858579-7fdddea5-9eff-4da3-93b8-360662c7b920.png
 [shadow_block]: https://user-images.githubusercontent.com/85675092/136860471-a235b418-304a-4928-bda7-a7df6d05eeb6.png
 [no_cb_handling]: https://user-images.githubusercontent.com/85675092/137610950-4372f7d9-6586-408b-84dc-726d620ab40f.png
+[cb_handler]: https://user-images.githubusercontent.com/85675092/137611055-a623d3af-9a79-48a7-a5e4-0cc1e066f34b.png
