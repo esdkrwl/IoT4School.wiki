@@ -1,8 +1,10 @@
+# Hilfstabelle PIN Belegung und I2C Adressen
+
 Diese Tabellen zeigen für diverse Wemos D1 mini- Shields die Standardbelegung der PINs sowie verwendete I2C-Adressen im Werkszustand.  
 Shields ohne Versionsnummer sind Wemos-kompatible Drittanbieter-Shields, die jedoch keine Möglichkeit bieten, den Input/Output-PIN umzulöten.
 
 Am besten lässt sich dies anhand eines Beispiels erklären:  
-<img src="https://user-images.githubusercontent.com/85675092/137412215-634f84ad-d401-4d9d-a3ce-c44ea474c5a6.jpg" width="700">  
+![shields_back][shields_back]
 * Linkes Shield: PIN durch Verbinden zweier Kontaktflächen veränderbar (Auf D6 gelötet. Standard-PIN: D3, was sichtbar an dem kleinen weißen Punkt ist)  
 * Rechtes Shield: PIN nicht ohne weiteres veränderbar (Standard-PIN: D4)  
 
@@ -213,5 +215,6 @@ Dies wird, analog zum Verändern des PINs, auch mithilfe des Zusammenlötens zwe
 Meistens steht neben diesen Kontaktflächen "AD", "ADR" oder der Hexadezimal-Wert der Adressen, die dem Shield zugewiesen werden können:  
 <img src="https://user-images.githubusercontent.com/85675092/137415179-577ca727-897d-46bc-b21a-c078eefcf1f2.jpg" width="200">  
 
+[shields_back]: https://user-images.githubusercontent.com/85675092/137412215-634f84ad-d401-4d9d-a3ce-c44ea474c5a6.jpg
 [i2c_shields]: https://github.com/esdkrwl/IoT4School/wiki/Hilfstabelle-PIN-Belegung-und-I2C-Adressen/_edit#i2c-adressen
 [i2c_addr_pins]: https://user-images.githubusercontent.com/85675092/137415179-577ca727-897d-46bc-b21a-c078eefcf1f2.jpg
