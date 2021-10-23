@@ -3,11 +3,13 @@
 Diese Anleitung zeigt Ihnen, wie Sie praktisch mit der IoT4School-Umgebung arbeiten können, um blockbasiert diverse IoT-Projekte umsetzen zu können.  
 
 Die Abschnitte sind unterteilt in:  
+
 - Blockbasierte Initialisierung der Module (BIPES)  
 - Blockbasierte Einrichtung der Kommunikation zwischen den Modulen (Node-RED)  
 - Realisierung weiterer IoT4School-Projekte mithilfe von BIPES und Node-RED  
 
 Folgende Anleitungen sollten abgeschlossen sein und werden für diese Anleitung vorausgesetzt:   
+
 - [Raspberry Einrichtung mit Image [Für Einsteigende]][1] **ODER** [Raspberry Einrichtung ohne Image [Für erfahrene Anwendende]][2]  
 - [Wemos D1 Mini Ersteinrichtung und Konfiguration][3]  
 
@@ -19,6 +21,7 @@ Für weitere Informationen hierzu stehen Ihnen im Internet zahlreiche Videoanlei
 ***
 Im Folgenden wird beispielhaft gezeigt, wie man mithilfe von BIPES und Node-RED einen "Smart-Button" entwickelt, der eine RGB-LED über MQTT ansteuert.  
 Hierfür benötigen Sie:  
+
 - 2x Wemos D1 mini Mikrocontroller  
 - 1x Wemos 1-BUTTON Shield  
 - 1x Wemos RGB LED Shield (oder Wemos-kompatible Drittanbieter Shields)  
@@ -171,6 +174,7 @@ Bestätigen Sie die vorgenommenen Änderungen durch Klick auf den `Übernahme (d
 ![node_red_deploy][node_red_deploy]
 
 Das Ergebnis dieser Implementierung sollte nun wie folgt aussehen:  
+
 - Bei einem einfachen Klick auf das Smart_Button-Modul sollte die RGB_LED mit einer Helligkeit von 100% leuchten  
   - Wurde kein Farbwert definiert, leuchtet die LED nach Moduldefinition standardmäßig mit folgendem RGB-Wert: (0,177,193)  
 - Bei einem Doppelklick wird der vordefinierte Farbwert in diesem Fall durch den RGB-Wert (255,0,0) ersetzt, was der Farbe rot entspricht.  
