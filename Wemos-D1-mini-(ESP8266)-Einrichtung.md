@@ -96,7 +96,7 @@ In diesem Fall ist die Einrichtung des Gerätes abgeschlossen.
 Bei Misserfolg blinkt die LED, hört aber dann auf zu leuchten. Die Verbindung zum Netzwerk fehlgeschlagen und das Gerät wechselt nun in den Zugriffspunkt-Modus.  
 
 Nehmen Sie sich ein beliebiges, WLAN-fähiges Gerät (Zum Beispiel PC, Mobiltelefon, Tablet) und verbinden sich mit dem Zugriffspunkt:  
-![wlan_connected][wlan_connected]
+<img src="https://user-images.githubusercontent.com/85675092/137607772-42519dc9-2cf1-4b52-97d0-077603e16d2c.png" width="300">  
 Der Name des Zugriffspunkts entspricht `name` aus der `device_config.json` (Standard: wemos9999).  
 Das Passwort entspricht `ap_mode_password` aus der `device_config.json` (Standard: 12345678).
 
@@ -159,5 +159,4 @@ Die Module können Sie in diesem Fall erst nutzen, sobald sie ein Update auf ein
 [desktop_start_thonny]: https://user-images.githubusercontent.com/85675092/137418583-445b8128-b197-4359-b043-19ce7b5f8aca.png
 [thonny_intepreter]: https://user-images.githubusercontent.com/85675092/137419674-98922f8f-3b26-4734-81aa-086c8814054d.png
 [thonny_firmware_flash]: https://user-images.githubusercontent.com/85675092/137420510-7b37fd0f-5d39-4482-8758-98fbf33df77e.png
-[wlan_connected]: https://user-images.githubusercontent.com/85675092/137607772-42519dc9-2cf1-4b52-97d0-077603e16d2c.png
 [iot4school_datenbank]: https://user-images.githubusercontent.com/85675092/137608510-bce6240c-d7ca-4aa7-8d9e-dada65bdef13.png
