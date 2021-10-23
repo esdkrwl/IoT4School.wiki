@@ -3,10 +3,11 @@
 Im folgenden finden Sie eine Auflistung der im IoT4School-Systemabbild vorkonfigurierten Zugangsdaten sowie Informationen darüber,  
 wie sich diese für die jeweilige Komponente anpassen lassen.
 
-Die Abschnitte sind nach den folgenden, im Abbild vorhandenen Komponenten, unterteilt:
-* Raspberry Pi
-* Node-RED
-* phpLiteAdmin
+Die Abschnitte sind nach den folgenden, im Abbild vorhandenen Komponenten, unterteilt:  
+
+- Raspberry Pi  
+- Node-RED  
+- phpLiteAdmin  
 
 ## Raspberry Pi
 
@@ -111,10 +112,10 @@ Um Informationen darüber zu erhalten, wieso es sinnvoll sein kann, den Benutzer
 
 Zum Ändern der Zugangsdaten für die Node-RED-Instanzen öffnen Sie den `File Manager`.  
 Navigieren Sie zum Dateipfad `/home/pi/node-red/groupX` (X durch die jeweilige Nr. der Instanz, die geändert werden soll, ersetzen).  
-Öffnen Sie die Datei `settings.js`:
+Öffnen Sie die Datei `settings.js`:  
 ![filemanager_node_red][filemanager_node_red]  
 
-Suchen Sie den Abschnitt "Securing Node-RED" und ersetzen Sie das Passwort mit einem beliebigen, gehashten Passwort in der Zeile `password` für den gewünschten User:
+Suchen Sie den Abschnitt "Securing Node-RED" und ersetzen Sie das Passwort mit einem beliebigen, gehashten Passwort in der Zeile `password` für den gewünschten User:  
 ![settings_node_red][settings_node_red]  
 Achten Sie darauf, dass sie die Anführungszeichen am Anfang und am Ende der Zeile nicht versehentlich löschen!
 
@@ -145,3 +146,4 @@ Suchen Sie die Zeile `$password` und ersetzen `adminPW` durch das gewünschte, n
 [settings_phpliteadmin]: https://user-images.githubusercontent.com/85675092/137402564-e0ae9025-0af9-4f46-ba07-193fa691fc1a.png
 
 [1]: https://www.thefastcode.com/de-eur/article/why-you-shouldn-t-log-into-your-linux-system-as-root
+[node_red_table]: https://user-images.githubusercontent.com/85675092/138543271-869216f0-d901-4117-bd96-f78bf8d1cd04.png
