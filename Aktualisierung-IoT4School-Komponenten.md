@@ -3,6 +3,7 @@
 Diese Anleitung soll Ihnen dabei helfen Ihre IoT4School-Umgebung stets mit den neuesten Blöcken und Nodes aktuell zu halten.
 
 Die Abschnitte sind nach den folgenden, im Abbild vorhandenen Komponenten, unterteilt:  
+
 - BIPES & IoT4School-Blöcke für BIPES  
 - Node-RED  
 - Node-RED IoT4School-Nodes  
@@ -37,6 +38,7 @@ So sieht das Ergebnis des Skripts aus:
 ![patch_script][patch_script]  
 
 Sollten nicht alle Stellen gepatcht werden oder das Skript einen Fehlschlag beim Patchvorgang anzeigen, kann dies folgende Gründe haben:  
+
 - Der Raspberry Pi hat keine Internetverbindung  
 - Die neueste Version von BIPES ist nicht mehr kompatibel zum Patch-Skript  
 
