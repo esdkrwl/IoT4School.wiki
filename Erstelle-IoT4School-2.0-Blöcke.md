@@ -11,11 +11,13 @@ BIPES selbst stellt eine Dokumentation zum Erstellen neuer Blöcke zur Verfügun
 Diese Anleitung ist daher als Ergänzung zu verstehen, die auf die Besonderheiten bei der Implementierung neuer Sensoren/Aktoren für IoT4School 2.0 abzielt.  
 
 Der Prozess der Blockerstellung und Implementierung geschieht in drei Schritten:  
+
 - **Blockdefinition**: Hier wird das Aussehen (Farbe, Form, Ein- und Ausgänge) der Blöcke definiert  
 - **Implementierung der Blocklogik**: Definieren des Codes, der bei der Benutzung des Blocks generiert werden soll  
 - **Blockeinbindung**: Hinzufügen der erstellten Blöcke zur BIPES-Toolbox  
 
 Wurden nicht nur Blöcke für bestehende Module (Sensoren / Aktoren) entwickelt, sondern neue Sensoren / Aktoren mithilfe der Datei `module_Blueprint.py` aus dem Repository erstellt, ist noch folgender Schritt notwendig:  
+
 - **Anpassung der Datei `cb_handler.py`**  
 
 Zur Veranschaulichung erfolgt dieser Prozess anhand eines Beispiels, der Implementierung eines **Motor-Aktors**.
@@ -34,10 +36,11 @@ stehen [hier][6] im Repository in Form von `.xml`-Dateien zur Verfügung.
 Diese können über den Import Button eingebunden werden:  
 <img src="https://user-images.githubusercontent.com/85675092/136712948-586b75e7-d40a-4274-9135-03f02fb47405.png" width="150">  
 
-![google_block_factory][google_block_factory]    
+![google_block_factory][google_block_factory]  
 
 Namenskonvention der Blöcke ist iot\__modulname_\__funktion_.  
 Neben dem Initialisierungs-Block wurden noch folgende, weitere Funktions-Blöcke für den Motor-Aktor erstellt:  
+
 - iot_motor_set_enabled ([Block][motor_set_enabled_block] / [Vorschau][motor_set_enabled_preview])  
 - iot_motor_set_disabled ([Block][motor_set_disabled_block] / [Vorschau][motor_set_disabled_preview])  
 - iot_motor_toggle ([Block][motor_toggle_block] / [Vorschau][motor_toggle_preview])  
@@ -49,12 +52,14 @@ Diese kann gerne als Grundlage für die Entwicklung weiterer Module genommen wer
 (Im selben Verzeichnis steht hierfür außerdem das [module_Blueprint.py][]-Skript zur Verfügung.)  
 
 Schließlich wird pro Modul noch eine typisierte Zugriffsfunktion (Getter) erstellt:  
+
 - iot_motor_get_module_id ([Block][motor_get_module_id_block] / [Vorschau][motor_get_module_id_preview])  
 
 Diese Funktion wird bei der Implementierung der Blocklogik eine gesonderte Rolle spielen.
     
 
 Desweiteren sind, unter anderem auch durch die Typisierung der Module, folgende Dinge bei der Blockerstellung zu beachten:  
+
 - Initialisierungsblock: Der Bild-Pfad `/iot_img/motor.png` verweist auf dem Raspberry Pi zum Pfad `/var/www/iot_img/motor.png`  
   - Bei Implementierung neuer Module sollte ein Bild auf dieses Verzeichnis kopiert werden  
 - Bei Abfrage der Modul-ID sollten `output type` des Getters mit dem `value input` übereinstimmen (in diesem Fall "motor")  
@@ -66,6 +71,7 @@ Nach Fertigstellung der Blöcke in der [Google Block Factory][5] können Sie den
 Dieser sollte, in Form von Javascript-Code, am Ende der `/var/www/html/BIPES/ui/core/block_definitions.js` angehängt werden.  
 
 Im letzten Schritt müssen für die Blockdefinition jeweils noch eine Zeile aus dem Initialisierungsblock und dem Getter Block angepasst werden:  
+
 - Initialisierungsblock: `.appendField(new Blockly.FieldVariable(null), "NAME");` wird zu `.appendField(new Blockly.FieldVariable("", null, ["motor"], "motor"), "NAME");`  
 - Getter: `.appendField(new Blockly.FieldVariable("item"), "NAME")` wird zu `.appendField(new Blockly.FieldVariable("", null, ["motor"], "motor"), "NAME")`  
 
@@ -96,6 +102,7 @@ Blockly.Python['iot_motor_init'] = function(block) {
 };
 ```
 Verglichen zum Entwurfsmuster wurden folgende Anpassungen vorgenommen:  
+
 - `.replace('(','').replace(')','')` wurde für alle Angaben der PIN bzw. I2C-Adresse gesetzt, um überflüssige Klammern zu entfernen  
 -  Mit `Blockly.Python.definitions_['import_PIR'] = 'from module_Motor import Motor';` kann ein Import Statement im generierten Code gesetzt werden   
 -  Die Variable `code` dient der Initialisierung der Klasse. Dies kann je nach verwendetem Modul in der Implementation abweichen  
