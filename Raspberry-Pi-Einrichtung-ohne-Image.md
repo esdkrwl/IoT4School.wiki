@@ -88,8 +88,8 @@ sudo systemctl enable nginx
 Jetzt kann der Inhalt des Ordners Raspberry (bis auf die README.md) aus dem Github-Repository an die passenden Stellen kopiert werden.  
 Wichtig ist, dass dies mit dem "root"-Account geschieht, damit keine Berechtigungsprobleme beim Kopieren auftreten.  
 Da SSH (auch für den "root"- Account) aktiviert wurde, bietet sich das Übertragen der Daten mit [WinSCP][3] an. (Alternativ für Linux: [FileZilla][4])  
-Dort können per "Drag & Drop" alle Dateien auf einmal in das root-Verzeichnis des Raspberry Pis kopiert werden:
-<img src="https://user-images.githubusercontent.com/85675092/137195645-aea3cdba-7b28-4a41-a656-5ceebbd86522.png" width="1000">
+Dort können per "Drag & Drop" alle Dateien auf einmal in das root-Verzeichnis des Raspberry Pis kopiert werden:  
+![winscp_drag_drop][winscp_drag_drop]  
 
 Durch diesen Vorgang wurden diverse Konfigurationsdateien beziehungsweise Zugangsdaten kopiert.  
 Im Wiki befindet sich eine Auflistung der [Zugangsdaten][5].  
@@ -142,7 +142,7 @@ Navigieren Sie über den Reiter `Node-RED` zu einer beliebigen Node-RED Instanz 
 ![iot4school_website][iot4school_website]
 
 Klicken sie auf das "Hamburger"-Menü und wählen Sie den Punkt "Palette verwalten" aus:  
-<img src="https://user-images.githubusercontent.com/85675092/137239660-c9ac6e6c-4158-4b6e-8e52-5438fe6f3c4d.png" width="350">  
+<img src="https://user-images.githubusercontent.com/85675092/137239660-c9ac6e6c-4158-4b6e-8e52-5438fe6f3c4d.png" width="300">  
 
 Unter Palette -> Installation suchen Sie nach "iot4school" und klicken Sie für den Eintrag "node-red-contrib-iot4school" auf den Button "Installieren":  
 ![palette_installation][palette_installation]
@@ -157,6 +157,6 @@ Der Neustart muss auch nach jedem Update der iot4school Nodes für alle Instanze
 [4]: https://filezilla-project.org/download.php?platform=linux64
 [5]: https://github.com/esdkrwl/IoT4School/wiki/Zugangsdaten
 
-[palette_verwaltung]: https://user-images.githubusercontent.com/85675092/137239660-c9ac6e6c-4158-4b6e-8e52-5438fe6f3c4d.png
+[winscp_drag_drop]: https://user-images.githubusercontent.com/85675092/137195645-aea3cdba-7b28-4a41-a656-5ceebbd86522.png
 [palette_installation]: https://user-images.githubusercontent.com/85675092/137239331-1acf931b-a737-48fc-a243-9a54b0119adb.png
 [iot4school_website]: https://user-images.githubusercontent.com/85675092/137213990-e9077c18-3abf-46bf-8f2d-6b64ea0b7308.png
