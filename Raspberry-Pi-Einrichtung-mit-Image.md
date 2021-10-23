@@ -22,15 +22,14 @@ Klicken Sie auf den Button `Flash from file` und wählen Sie das heruntergeladen
 Als nächstes wählen Sie Ihre microSD Karte als Zielmedium für die Installation aus.  
 Seien Sie bei der Auswahl vorsichtig und lassen Sie sich nicht die versteckten Medien anzeigen, da diese nicht das gewünschte Zielmedium sind.  
 Damit es nicht zu Unsicherheiten bei der Zielauswahl kommt, entfernen Sie alle anderen angeschlossenen Speichermedien (USB-Sticks, Festplatten),  
-um nur die microSD Karte angezeigt wird. (In diesem Beispiel eine microSD Karte mit 64GB Speicherplatz)
+um nur die microSD Karte angezeigt wird. (In diesem Beispiel eine microSD Karte mit 64GB Speicherplatz)  
 ![select_target][select_target]
 
 Nach der Auswahl des Zielmediums bestätigen Sie ihre Eingabe durch den Klick auf den `Flash Button`:  
 ![flash_button][flash_button]  
 
 Das Abbild wird nun aufgespielt.  
-Die Dauer des Vorgangs hängt stark von der Geschwindigkeit der SD-Karte und des SD-Karten Lesers ab.  
-(Samsung Evo Plus UHS U3: c.a. 5 Minuten)
+Die Dauer des Vorgangs hängt stark von der Geschwindigkeit der SD-Karte und des SD-Karten Lesers ab. (Samsung Evo Plus UHS U3: c.a. 5 Minuten)  
 
 ## Netzwerkkonfiguration
 
@@ -44,8 +43,7 @@ Voreingestellt im Image ist die feste IP-Adresse 192.168.178.10 und als Standard
 Navigieren Sie zum Ordner `etc` und öffnen die Datei `dhcpcd.conf`:  
 ![etc][etc]
 
-[**Nicht empfohlen**] Durch Setzen eines `#` vor alle zu sehenden Zeilen können Sie diese auskommentieren, sodass der Raspberry Pi  
-bei der Netzwerkverbindung automatisch eine IP-Adresse bezieht:  
+[**Nicht empfohlen**] Durch Setzen eines `#` vor alle zu sehenden Zeilen können Sie diese auskommentieren, sodass der Raspberry Pi bei der Netzwerkverbindung automatisch eine IP-Adresse bezieht:  
 ![dhcpcd][dhcpcd]
 
 Dies ist aber nicht empfohlen, da die IP-Adresse für den Zugriff auf die Webseite und die Kommunikation mit den Mikrocontrollern relevant ist.   
@@ -81,17 +79,16 @@ Diese Adresse ist wichtig für den Zugriff auf die [IoT4School-Webseite][4] sowi
 
 Nachdem Sie die Netzwerkkonfiguration abgeschlossen und den Raspberry Pi neu gestartet haben,  
 sollten Sie von einem beliebigen Gerät im selben Netzwerk (WLAN oder LAN) auf die IoT4School-Webseite zugreifen können.  
-Öffnen Sie einen Browser Ihrer Wahl (z.B. Chrome, Firefox) und geben Sie in der Adresszeile folgendes ein:  
-* iot4school/ (Wenn Sie den Hostnamen geändert haben, ersetzen Sie `iot4school` entsprechend)
+Öffnen Sie einen Browser Ihrer Wahl (z.B. Chrome, Firefox) und geben Sie in der Adresszeile folgendes ein:   
+- iot4school/ (Wenn Sie den Hostnamen geändert haben, ersetzen Sie `iot4school` entsprechend)  
 oder  
-* 192.168.178.10 (Wenn Sie die IP-Adresse geändert haben, ersetzen Sie `192.168.178.10` entsprechend)
+- 192.168.178.10 (Wenn Sie die IP-Adresse geändert haben, ersetzen Sie `192.168.178.10` entsprechend)  
 
 Es sollte sich nun die IoT4School-Webseite öffnen:  
 ![iot4school_website][iot4school_website]  
 
 Öffnet sich die Webseite, haben Sie die Einrichtung Ihres Gerätes erfolgreich abgeschlossen und können nun mit dem System arbeiten.  
-Ansonsten prüfen Sie noch einmal Ihre Netzwerkkonfiguration und stellen Sie sicher, dass sich der Raspberry Pi und das Gerät,  
-von dem Sie die Webseite aufrufen, im selben (WLAN-)Netz befinden.
+Ansonsten prüfen Sie noch einmal Ihre Netzwerkkonfiguration und stellen Sie sicher, dass sich der Raspberry Pi und das Gerät, von dem Sie die Webseite aufrufen, im selben (WLAN-)Netz befinden.  
 
 [1]: https://github.com/esdkrwl/IoT4School/wiki/Raspberry-Pi-Image
 [2]: https://www.balena.io/etcher/
