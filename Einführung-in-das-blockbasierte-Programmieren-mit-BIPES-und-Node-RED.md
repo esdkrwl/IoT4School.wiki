@@ -1,25 +1,27 @@
+# Einführung in das blockbasierte Programmieren mit BIPES und Node RED
+
 Diese Anleitung zeigt Ihnen, wie Sie praktisch mit der IoT4School-Umgebung arbeiten können, um blockbasiert diverse IoT-Projekte umsetzen zu können.  
 
-Die Abschnitte sind unterteilt in:
-* Blockbasierte Initialisierung der Module (BIPES)
-* Blockbasierte Einrichtung der Kommunikation zwischen den Modulen (Node-RED)
-* Realisierung weiterer IoT4School-Projekte mithilfe von BIPES und Node-RED
+Die Abschnitte sind unterteilt in:  
+- Blockbasierte Initialisierung der Module (BIPES)  
+- Blockbasierte Einrichtung der Kommunikation zwischen den Modulen (Node-RED)  
+- Realisierung weiterer IoT4School-Projekte mithilfe von BIPES und Node-RED  
 
-Folgende Anleitungen sollten abgeschlossen sein und werden für diese Anleitung vorausgesetzt:  
-* [Raspberry Einrichtung mit Image [Für Einsteigende]][1] **ODER** [Raspberry Einrichtung ohne Image [Für erfahrene Anwendende]][2]  
-* [Wemos D1 Mini Ersteinrichtung und Konfiguration][3]  
+Folgende Anleitungen sollten abgeschlossen sein und werden für diese Anleitung vorausgesetzt:   
+- [Raspberry Einrichtung mit Image [Für Einsteigende]][1] **ODER** [Raspberry Einrichtung ohne Image [Für erfahrene Anwendende]][2]  
+- [Wemos D1 Mini Ersteinrichtung und Konfiguration][3]  
 
 Des weiteren müssen die, zu den Mikrocontrollern und den Shields mitgelieferten Stiftleisten, an die Mikrocontroller/Shields gelötet werden:  
-<img src="https://user-images.githubusercontent.com/85675092/137645502-eefefc14-8ef9-4ae8-a49d-b6b869960848.jpg" width="1000">
+![esp8266_shields][esp8266_shields]  
 
 Für weitere Informationen hierzu stehen Ihnen im Internet zahlreiche Videoanleitungen zur Verfügung, unter anderem Folgende: [Buchsen an ESP8266 löten][4]
 
 ***
 Im Folgenden wird beispielhaft gezeigt, wie man mithilfe von BIPES und Node-RED einen "Smart-Button" entwickelt, der eine RGB-LED über MQTT ansteuert.  
-Hierfür benötigen Sie:
-* 2x Wemos D1 mini Mikrocontroller
-* 1x Wemos 1-BUTTON Shield
-* 1x Wemos RGB LED Shield (oder Wemos-kompatible Drittanbieter Shields)  
+Hierfür benötigen Sie:  
+- 2x Wemos D1 mini Mikrocontroller  
+- 1x Wemos 1-BUTTON Shield  
+- 1x Wemos RGB LED Shield (oder Wemos-kompatible Drittanbieter Shields)  
 
 ## Blockbasierte Initialisierung der Module (BIPES)  
 
@@ -58,13 +60,16 @@ Die Hilfstabelle gibt Ihnen einen Überblick über die Kompatibilität der Shiel
 Außerdem erhalten Sie dort eine Erklärung, wie Sie den verwendeten PIN durch das Zusammenlöten zweier Kontaktpunkte verändern können.  
 
 Nun müssen Sie sich mit dem Mikrocontroller verbinden, um den, aus den Blöcken generierten, Code, zu übertragen.  
-Klicken Sie hierfür auf das WLAN-Symbol ![wlan_symbol][wlan_symbol] im oberen Bereich der Benutzeroberfläche.  
+Klicken Sie hierfür auf das WLAN-Symbol 
+<img src="https://user-images.githubusercontent.com/85675092/137646918-94db59cd-510c-46d7-b151-d09dba4bcf9a.png" width="50"> 
+im oberen Bereich der Benutzeroberfläche:  
 
 Unter Network geben Sie die entsprechenden Zugangsdaten ein, die sie während der Erstkonfiguration Ihres Mikrocontrollers hinterlegt haben:  
-![bipes_network][bipes_network]  
-* `wemos1` ersetzen Sie durch die von Ihnen gewählte Geräte-ID (Diese können Sie auch aus der Datenbank ablesen)
-  * Alternativ ist auch die Eingabe der IP-Adresse möglich, jedoch ist dieser Weg umständlicher (Ebenfalls aus der Datenbank ablesbar)
-* Bei `Password` geben Sie das `webrepl_password`, welches Sie in der `device_config.json` hinterlegt haben (Standard-Passwort: 123)  
+<img src="https://user-images.githubusercontent.com/85675092/137647009-c6349c10-a898-4336-8703-905e51443bd7.png" width="300">  
+
+- `wemos1` ersetzen Sie durch die von Ihnen gewählte Geräte-ID (Diese können Sie auch aus der Datenbank ablesen)  
+  - Alternativ ist auch die Eingabe der IP-Adresse möglich, jedoch ist dieser Weg umständlicher (Ebenfalls aus der Datenbank ablesbar)  
+- Bei `Password` geben Sie das `webrepl_password`, welches Sie in der `device_config.json` hinterlegt haben (Standard-Passwort: 123)  
 
 Bestätigen Sie ihre Eingabe mit einem Klick auf den Button `Network` (über der Zeile Address) und wechseln Sie zum Reiter `Console`.  
 Folgende Meldung sollte in der Konsole sichtbar sein:   
@@ -77,11 +82,11 @@ Aktuell befindet sich das Gerät noch in einer Dauerschleife, die zunächst gest
 Drücken Sie hierfür auf den Button `Stop running program`:  
 ![stop_running_program][stop_running_program] 
 
-Wechseln Sie zum Reiter `Files` und wählen links im `File Manager` das erste Projekt mit dem Kennzeichner `automatic` im Bereich `Blocks to code` aus:
-<img src="https://user-images.githubusercontent.com/85675092/137647842-cf57e7ed-c1d1-4699-9cdb-0bba605b57b8.png" width="1000">  
+Wechseln Sie zum Reiter `Files` und wählen links im `File Manager` das erste Projekt mit dem Kennzeichner `automatic` im Bereich `Blocks to code` aus:  
+![bipes_blocks_to_code][bipes_blocks_to_code]   
 
-Verändern Sie den Titel des Projekts zu `main.py` und klicken Sie im Anschluss auf den Button `Save a copy`:
-<img src="https://user-images.githubusercontent.com/85675092/137647977-b68de714-6ece-4481-8781-21c94eb72827.png" width="800">  
+Verändern Sie den Titel des Projekts zu `main.py` und klicken Sie im Anschluss auf den Button `Save a copy`:  
+![bipes_save_copy][bipes_save_copy]   
 
 Links im File-Manager erhalten Sie eine Bestätigung, dass die Datei auf den Mikrocontroller übertragen wurde und gleichzeitig werden die Daten angezeigt, die sich aktuell auf dem Gerät befinden:  
 <img src="https://user-images.githubusercontent.com/85675092/137648056-f5bf600f-ca6a-454f-be28-793e628425c5.png" width="200">  
@@ -126,23 +131,25 @@ Greifen Sie erneut auf die IoT4School-Webseite zu und navigieren Sie zum Reiter 
 Hier stehen Ihnen fünf verschiedene Node-RED Instanzen zur Verfügung. Wählen Sie eine beliebige hiervon aus.  
 Sollten Sie die Zugangsdaten nicht verändert haben, entnehmen Sie diese der folgenden Wiki-Seite: [Vorkonfigurierte Zugangsdaten][7]  
 
-Im linken Teil der Node-RED Benutzeroberfläche stehen Ihnen im Bereich IoT4School diverse Node-RED Knoten zur Verfügung:   
-![node_red_iot4school][node_red_iot4school]   
+Im linken Teil der Node-RED Benutzeroberfläche stehen Ihnen im Bereich IoT4School diverse Node-RED Knoten zur Verfügung:  
+<img src="https://user-images.githubusercontent.com/85675092/137811222-000f0a43-f4be-4248-9d0a-3fd65fb8c47e.png" width="150">  
 
 Ziehen Sie den `Sensor`-Knoten in den Arbeitsbereich und konfigurieren diesen mittels Doppelklick auf den Knoten:  
 <img src="https://user-images.githubusercontent.com/85675092/137811987-80a89663-943f-4d8d-a53b-8ce1e3f164c3.png" width="600">  
 
-Sollten die Werte in der Klappliste nicht verfügbar sein, können Sie neue Werte über das Stift-Symbol (![node_red_edit][node_red_edit]) hinzufügen.
+Sollten die Werte in der Klappliste nicht verfügbar sein, können Sie neue Werte über das Stift-Symbol 
+(<img src="https://user-images.githubusercontent.com/85675092/137814148-debe1571-74fa-43dc-87ac-3d8c44ebba53.png" width="30">) 
+hinzufügen.  
 
-* `Server`: Eingabe der Raspberry Pi IP-Adresse oder des Hostnamens
-* `Geräte ID`: Enstpricht dem Namen des Mikrocontrollers (unter anderem aus der Datenbank ablesbar)  
-* `Sensor`: Name des Sensors
-  * Entnehmen Sie diesen aus dem Initialisierungsblock von BIPES. 
- Initialisiere ### [...] (### entspricht dem Namen, den man unter `Sensor` einträgt)
-* `Modul ID`: In BIPES vergebener Name des Moduls
-* `QoS`: Dienstgüte, mit dem die Kommunikation zwischen den Beteiligten stattfindet
-  * Für weitere Informationen zu MQTT QoS schauen Sie [hier][8]
-* `Name`: Name zur Identifizierung innerhalb von Node-RED (Kann frei gewählt werden)  
+- `Server`: Eingabe der Raspberry Pi IP-Adresse oder des Hostnamens  
+- `Geräte ID`: Enstpricht dem Namen des Mikrocontrollers (unter anderem aus der Datenbank ablesbar)    
+- `Sensor`: Name des Sensors  
+  - Entnehmen Sie diesen aus dem Initialisierungsblock von BIPES.
+ Initialisiere ### [...] (### entspricht dem Namen, den man unter `Sensor` einträgt)  
+- `Modul ID`: In BIPES vergebener Name des Moduls  
+- `QoS`: Dienstgüte, mit dem die Kommunikation zwischen den Beteiligten stattfindet  
+  - Für weitere Informationen zu MQTT QoS schauen Sie [hier][8]  
+- `Name`: Name zur Identifizierung innerhalb von Node-RED (Kann frei gewählt werden)  
 
 Ziehen Sie den `Aktor`-Knoten in den Arbeitsbereich und konfigurieren diesen ebenfalls:    
 <img src="https://user-images.githubusercontent.com/85675092/137814442-ac262f9c-24d1-42c7-b280-876a8619165a.png" width="600">  
@@ -188,7 +195,7 @@ Zusätzlich enthalten die Blöcke eine Eingabe-Validierung, sodass falsche Werte
 **Node-RED**:  
 Klicken Sie auf den Knoten, zu dem Sie weitere Informationen erhalten wollen.  
 Durch einen Klick auf das Buch-Symbol in der oberen, rechten Ecke der Benutzeroberfläche, können Sie sich die Hilfe anzeigen lassen:  
-![node_red_help][node_red_help]
+<img src="https://user-images.githubusercontent.com/85675092/137819938-10153802-d9f4-4f65-b1f7-d3430dbd9890.png" width="250">  
 
 Außerdem befindet sich eine kurze Dokumentation der jeweiligen Knoten auf folgender Webseite: [node-red-contrib-iot4school][9]   
   
@@ -202,20 +209,18 @@ Außerdem befindet sich eine kurze Dokumentation der jeweiligen Knoten auf folge
 [8]: https://programmerwiki.com/article/656666148/
 [9]: https://flows.nodered.org/node/node-red-contrib-iot4school
 
-
+[esp8266_shields]: https://user-images.githubusercontent.com/85675092/137645502-eefefc14-8ef9-4ae8-a49d-b6b869960848.jpg
 [iot_setup_block]: https://user-images.githubusercontent.com/85675092/137645681-0a5df423-326a-4771-a5be-208a8b1b495b.png 
 [bipes_tooltip]: https://user-images.githubusercontent.com/85675092/137818317-cb22d59c-4e01-420c-993d-de88b693c7c2.png
 [bipes_warning]: https://user-images.githubusercontent.com/85675092/137820688-041afdc2-4c27-4006-abd9-1a9d5cbfedf6.png
-[wlan_symbol]: https://user-images.githubusercontent.com/85675092/137646918-94db59cd-510c-46d7-b151-d09dba4bcf9a.png
-[bipes_network]: https://user-images.githubusercontent.com/85675092/137647009-c6349c10-a898-4336-8703-905e51443bd7.png
 [webrepl_fail]: https://user-images.githubusercontent.com/85675092/137647486-3b828d55-7f66-429b-a081-a3a7447d5c54.png
 [webrepl_success]: https://user-images.githubusercontent.com/85675092/137647525-8c704572-5837-4d44-bbdf-44e94706cae0.png
 [weprepl_blink]: https://user-images.githubusercontent.com/85675092/137648541-f3019036-4354-4403-93b3-e4f8fa4c5c1b.png
 [stop_running_program]: https://user-images.githubusercontent.com/85675092/137647635-320e7fed-0c60-40e9-a0ce-79d6cdd1eefa.png
+[bipes_blocks_to_code]: https://user-images.githubusercontent.com/85675092/137647842-cf57e7ed-c1d1-4699-9cdb-0bba605b57b8.png
+[bipes_save_copy]: https://user-images.githubusercontent.com/85675092/137647977-b68de714-6ece-4481-8781-21c94eb72827.png
 [upload_button]: https://user-images.githubusercontent.com/85675092/137803135-7d62d195-42a5-4cb6-8633-15b26461b0d5.png
 [download_button]: https://user-images.githubusercontent.com/85675092/137803337-75a02c09-5e24-4766-89d7-200c63726b04.png
 [trash_button]: https://user-images.githubusercontent.com/85675092/137803720-1c80c5af-06ae-4b1c-99a3-e7ba308f7103.png
-[node_red_iot4school]: https://user-images.githubusercontent.com/85675092/137811222-000f0a43-f4be-4248-9d0a-3fd65fb8c47e.png
 [node_red_help]: https://user-images.githubusercontent.com/85675092/137819938-10153802-d9f4-4f65-b1f7-d3430dbd9890.png
-[node_red_edit]: https://user-images.githubusercontent.com/85675092/137814148-debe1571-74fa-43dc-87ac-3d8c44ebba53.png
 [node_red_deploy]: https://user-images.githubusercontent.com/85675092/137817827-e59e31ad-6dcc-437e-943d-3945b0cdcc48.png
