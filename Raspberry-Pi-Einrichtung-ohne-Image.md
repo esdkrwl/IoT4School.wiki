@@ -120,7 +120,7 @@ Wechsel in das Verzeichnis "/home/pi" für die Einrichtung der Node Red Docker-C
 
 Sind diese Ports bereits anderweitig in Verwendung, sollten vorher andere Ports in der Datei "docker-compose.yaml" definiert werden. 
 Sollten Änderungen an den Node-RED Ports vorgenommen werden, muss für die Funktion `setHref()` in der Datei `/var/www/html/IoT4School/node-red.html` die Portbelegung angepasst werden:  
-<img src="https://user-images.githubusercontent.com/85675092/138602580-220c5198-5322-406f-8997-813370d5b54a.png " width="200">  
+<img src="https://user-images.githubusercontent.com/85675092/138602580-220c5198-5322-406f-8997-813370d5b54a.png" width="200">  
 (Die Zahlen von 1883 bis 1888 müssen durch die neu definierten Ports ersetzt werden)  
 
 Außerdem sind vorkonfigurierte Zugangsdaten hinterlegt, die [hier][5] nachgelesen werden können.  
