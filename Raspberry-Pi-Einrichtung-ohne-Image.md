@@ -118,13 +118,22 @@ Wechsel in das Verzeichnis "/home/pi" für die Einrichtung der Node Red Docker-C
 [**ACHTUNG**] Mit folgendem Befehl werden 5 Node-RED Docker Container auf den Ports 1884-1888 eingerichtet:  
 `sudo docker-compose -f docker-compose.yaml up -d --remove-orphans --build`
 
-Sind diese Ports bereits anderweitig in Verwendung, sollten vorher andere Ports in der Datei "docker-compose.yaml" definiert werden.  
+Sind diese Ports bereits anderweitig in Verwendung, sollten vorher andere Ports in der Datei "docker-compose.yaml" definiert werden. 
+Sollten Änderungen an den Node-RED Ports vorgenommen werden, muss für die Funktion `setHref()` in der Datei `/var/www/html/IoT4School/node-red.html` die Portbelegung angepasst werden:  
+<img src="https://user-images.githubusercontent.com/85675092/138602580-220c5198-5322-406f-8997-813370d5b54a.png " width="200">  
+(Die Zahlen von 1883 bis 1888 müssen durch die neu definierten Ports ersetzt werden)  
+
 Außerdem sind vorkonfigurierte Zugangsdaten hinterlegt, die [hier][5] nachgelesen werden können.  
 Sollte Änderungsbedarf bestehen, müssen die Zugänge in der settings.js pro Gruppe angepasst werden.  
 (Zum Beispiel `/home/pi/node-red/group1/settings.js` für die erste Node-RED Instanz. Weitere Informationen: [Zugangsdaten][5])
 
 Mosquitto verwendet Port 1883 für die MQTT Kommunikation sowie Port 9001 für die Kommunikation über einen Websocket.  
 Werden diese bereits anderweitig verwendet, sollten nun die Ports in der Datei `/etc/mosquitto/mosquitto.conf` angepasst werden.  
+
+Bei Veränderung des Standard-Ports 1883 muss die Konfigurations-Datei `/home/pi/cfg.ini` für den Datenbankservice entsprechend angepasst werden.  
+Damit die Änderungen wirksam werden, ist ein Neustart des Datenbankservices mit folgendem Befehl notwendig:  
+`sudo systemctl restart db-status-updater.service`
+
 Wird der Websocket-Port angepasst, muss folgende Zeile in `/var/www/html/IoT4School/js/mqtt_blink.js` ebenfalls angepasst werden:  
 `var MQTT_CLIENT_PORT = 9001;` (9001 muss durch den neu definierten Port ersetzt werden)
 
