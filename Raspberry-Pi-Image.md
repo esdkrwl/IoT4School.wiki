@@ -2,7 +2,7 @@
 
 Getestet wurde das Image auf einem Raspberry Pi 3B. Es wird mindestens eine 16GB große microSD Karte benötigt.  
 
-Download: (LINK folgt)  
+Download: https://drive.google.com/file/d/1LfimKL_RiJKTV1uV9vzsDlxXmlby-ftz/view?usp=sharing  
 oder  
 Download (Mirror STRATO): https://my.hidrive.com/lnk/Zs0TAvsO  
 
