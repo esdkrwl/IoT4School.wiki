@@ -4,7 +4,7 @@ Getestet wurde das Image auf einem Raspberry Pi 3B. Es wird mindestens eine 16GB
 
 Download: https://drive.google.com/file/d/1LfimKL_RiJKTV1uV9vzsDlxXmlby-ftz/view?usp=sharing  
 oder  
-Download (Mirror STRATO): https://my.hidrive.com/lnk/Zs0TAvsO  
+Download (Mirror Nextcloud): https://nextcloud.wiredlesslan.eu/index.php/s/aB7MeBAzGaXad53  
 
 * Voreingestellte, statische IP 192.168.178.10
 * Vorkonfigurierter nginx-Webserver
