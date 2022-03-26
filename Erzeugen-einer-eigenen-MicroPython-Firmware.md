@@ -27,7 +27,7 @@ Des weiteren ist [hier][3] ein englisches Video zu finden, welches diesen Prozes
 
 Um sich den Bau der Werkzeugkette zu sparen, wurde ein Systemabbild auf Basis von Ubuntu Server 20.04 LTS für VirtualBox erstellt, welches die vorkompilierte Werkzeugkette bereits enthält:  
 Download: https://cloudstorage.elearning.uni-oldenburg.de/s/BnjBsXTpgFCeXMH  
-Download (Mirror STRATO): https://my.hidrive.com/lnk/7B0TAppU  
+Download (Mirror Nextcloud): https://nextcloud.wiredlesslan.eu/index.php/s/aB7MeBAzGaXad53  
 
 Binden Sie dieses Image in VirtualBox ein.  
 Sollte VirtualBox auf Ihrem System noch nicht vorhanden sein, können Sie sich [hier][4] alle erforderlichen Dateien herunterladen.  
